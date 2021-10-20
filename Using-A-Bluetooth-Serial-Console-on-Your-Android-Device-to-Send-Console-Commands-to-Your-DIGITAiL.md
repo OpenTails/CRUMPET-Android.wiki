@@ -1,33 +1,34 @@
 ## Getting The App
 Find and install Serial Bluetooth Terminal, by Kai Morich in the Play Store (<https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal>).
 
-
+[[https://github.com/MasterTailer/CRUMPET/wiki/Serial Bluetooth Terminal.jpg|alt=Serial Bluetooth Terminal]]
 
 Note that any tool that can send data to Bluetooth Low Energy (BLE) devices is suitable for use. Another free tool that has greater capability (and complexity) is nRF Connect for Mobile by Nordic Semiconductor ASA (<https://play.google.com/store/apps/details?id=no.nordicsemi.android.mcp>). For this tutorial, we'll walk through the simpler, but also free, tool.
 
 ## Connecting
-Open the Serial Bluetooth Terminal application and select the hamburger menu icon in the upper left corner. This will pop out the main menu.
+To connect to the tail console, first turn the tail on and make sure the blue light is on and at a slow blink, indicating it is ready. Open the Serial Bluetooth Terminal application and select the hamburger menu icon in the upper left corner. This will pop out the main menu.
 
-
+[[https://github.com/MasterTailer/CRUMPET/wiki/terminal.jpg|alt=Terminal Main Menu]]
 
 Select "Devices", then select the device named "(!)Tail1".
 
+[[https://github.com/MasterTailer/CRUMPET/wiki/dt-devices.jpg|alt=Bluetooth LE Devices]]
 
 
 The menu will close, and you'll see the terminal attempt to connect. If the attempt fails (such as the tail is not on or ready), a "Connection failed" message will be produced and the connector icon in the top menu bar will show two disconnected plugs.
 
+[[https://github.com/MasterTailer/CRUMPET/wiki/dt-connected.jpg|alt=Connected]]
 
-
-To connect to the tail console, first turn the tail on and make sure the blue light is on and at a slow blink, indicating it is ready. Click the two disconnected plugs to restart the connection process. When it's completed, the tail's serial console is available, and simple text commands can be sent.
+Click the two disconnected plugs to restart the connection process. When it's completed, the tail's serial console is available, and simple text commands can be sent.
 
 ## Sending Commands
 Commands are case-insensitive. In this example, the command "ver" is sent, and the reply is "2.21".
 
-
+[[https://github.com/MasterTailer/CRUMPET/wiki/dt-VER.jpg|alt=VER]]
 
 In this example, the command for a user-defined LED pattern is saved to Slot 1, with the reply "OK". The pattern is then commanded with "LEDUS1", with response "BEGIN LEDUS1 END LEDUS1"
 
-
+[[https://github.com/MasterTailer/CRUMPET/wiki/LEDUS1.jpg|alt=LEDUS1]]
 
 Macros can be set by pressing and holding any of the M1 through M7 keys. A macro is sent by merely tapping the respective key.
 
