@@ -12,7 +12,7 @@ To connect to the tail console, first turn the tail on and make sure the blue li
 
 Select "Devices", then select the device named "(!)Tail1".
 
-[[https://github.com/MasterTailer/CRUMPET/wiki/dt-devices.jpg|alt=Bluetooth LE Devices]]
+[[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/dt-devices.jpg|alt=Bluetooth LE Devices]]
 
 The menu will close, and you'll see the terminal attempt to connect. If the attempt fails (such as the tail is not on or ready), a "Connection failed" message will be produced and the connector icon in the top menu bar will show two disconnected plugs.
 
