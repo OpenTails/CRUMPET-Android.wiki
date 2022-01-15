@@ -21,7 +21,7 @@ The menu will close, and you'll see the terminal attempt to connect. If the atte
 Click the two disconnected plugs to restart the connection process. When it's completed, the tail's serial console is available, and simple text commands can be sent.
 
 ## Sending Commands
-Commands are case-sensitive. In this example, the command "VER" is sent, and the reply is "2.21".
+Commands are case-insensitive. In this example, the command "ver" is sent, and the reply is "2.21".
 
 [[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/dt-VER.jpg|alt=VER]]
 
