@@ -1,0 +1,196 @@
+Command list for the Tail Company DIGITAiL and MiTail. All commands are case-sensitive. Trailing whitespace (e.g. NULL, CR, etc.) are ignored.
+
+## Tail Moves
+
+Moves return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
+
+|   |   |
+| - | - |
+| **TAILHM** | **H**o**M**e position |
+| **TAILS1** | **S**low wag **1** |
+| **TAILS2** | **S**low wag **2** |
+| **TAILS3** | **S**low wag **3** |
+| **TAILFA** | **FA**st wag |
+| **TAILSH** | **SH**ort wag |
+| **TAILHA** | **HA**ppy wag |
+| **TAILER** | **ER**ect |
+| **TAILEP** | **E**rect **P**ulse |
+| **TAILT1** | **T**remble **1** |
+| **TAILT2** | **T**remble **2** |
+| **TAILET** | **E**rect **T**rem |
+| **TAILU1** | **U**ser defined **1** |
+| **TAILU2** | **U**ser defined **2** |
+| **TAILU3** | **U**ser defined **3** |
+| **TAILU4** | **U**ser defined **4** |
+
+## Glow Tip LED Patterns
+
+LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
+
+|   |   |
+| - | - |
+| **LEDOFF** | **LED**s **OFF**  
+| **LEDREC** | **REC**tangle wave pattern (blink 1 second on, 1 second off).  
+| **LEDTRI** | **TRI**angle wave pattern (fade in 1 second, fade out 1 second).  
+| **LEDSAW** | **SAW**tooth wave pattern (fade in 2 seconds, off).  
+| **LEDSOS** | Morse **SOS**  
+| **LEDBEA** | **BEA**con (100ms on every 2 seconds)  
+| **LEDFLA** | **FLA**me  
+| **LEDSTR** | **STR**obe  
+| **LEDUS1** | **US**er defined **1**  
+| **LEDUS2** | **US**er defined **2**  
+| **LEDUS3** | **US**er defined **3**  
+| **LEDUS4** | **US**er defined **4**  
+
+## Other Commands
+
+|   |   |
+| - | - |
+| **AUTOMOVE** | See below. Returns "`OK`". |
+| **PING** | Keepalive heartbeat (from application). Returns "`OK`". |
+| **SHUTDOWN** | Switches off the unit (will lose the BLE connection). Returns "`SHUTDOWN BEGIN`". |
+| **USERMOVE** | See below. Returns "`OK`". |
+| **USERLEDS** | See below. Returns "`OK`". |
+| **VER** | Returns the firmware version number. [DIGITAIL: "`2.21`"; MiTail FW >= 4.0: "VER 4.0", followed by either "`GLOWTIP TRUE`", if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not. |
+| **VERHW** | Returns the hardware version number. [MiTail: "`3.2`"] |
+
+## Developer Commands (use at own risk)
+
+|   |   |
+| - | - |
+| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`"). [MiTail FW \>= 4.0] |
+| **CONFRD** | **RE**ad configuration from NVS. |
+| **CONFWR** | **WR**ite configuration to NVS. |
+| **OTA** | Starts firmware **O**ver **T**he **A**ir update process. [MiTail only] |
+| **STOPAUTO** | **STOP AUTO**nomous Mode. Returns "`OK`". |
+| **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing. Returns "`OK`". |
+| **THISMODESTOPSTHENOPHONEMODEMODECOPYRIGHTGRUEWHOMADETHIS** | Stops No-phone mode and disables it in NVS configuration (will be renamed in future). [MiTail FW >= 4.0] |
+
+## Send User Defined Tail Moves and LEDs Patterns
+
+Up to 4 user-defined move definitions and 4 LED patterns can be sent over the BT/BLE connection and assigned to user
+presets (callable with the `TAILU1` … `TAILU4` commands). These presets will be lost once the unit is powered off.
+
+The two instructions used to send a tail move or a Glow Tip LED pattern definition follow the same syntax and consist of a
+keyword (`USERMOVE` or `USERLEDS`) followed by a number of parameters. These are letter-number pairs, where the letter
+defines the type of parameter (see table, below).
+
+**USERMOVE U\<n\> P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+**USERLEDS U\<n\> P\<nn\> N\<nnn\> A\<n\> A\<n\> … A\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+
+| Prefix | Parameter Type | Range of Values for Moves | Range of Values for Glow Tip LEDs |
+| ------ | -------------- | ------------------------- | --------------------------------- |
+| **U** | User preset number | 1 ... 4 | 1 ... 4 |
+| **P** | Number of points in the move or Glow Tip pattern | 1 ... 5 | 1 ... 32 |
+| **N** | Number of cycles (times the pattern will be repeated) | 0 ... 255 | 0 ... 255 |
+| **A** | Point for Servo 1 or brightness point for Glow Tip | 0 ... 8<br />0 -> 0 degrees<br />1 -> 22.5 degrees<br />2 -> 45 degrees<br />…<br />8 -> 180 degrees | 0..8<br />0 -> LEDs off<br />…<br />4 -> 50% intensity<br />…<br />8-> LEDs max intensity |
+| **B** | Point for Servo 2 | 0 ... 8 | (same as **A**) | N/A |
+| **S/L** | Time between the current point and the next (in 20 ms increments)<br />**S** will wait in the current position, then move to the next when the time has elapsed<br />**L** will gradually move from the current position to the next, over the time specified | 0 ... 127 (time * 20 ms) | 0 ... 127 (time * 20 ms) |
+
+#### Notes
+* Parameters of type **A**, **B**, **S** and **L** can appear in any order (e.g. `AABBSS`, `ABABSS`, `ABSABS`).
+* Parameters can be separated by any character that is not a number or a letter (e.g. space, comma, semicolon). However,
+the letters themselves act as separators, and it is recommended that no additional characters are used, as the serial buffer
+has a limited capacity and may not be able to store the whole instruction.
+
+## USERTAIL Examples
+
+### Example 1 – Slow Wag 1 (same as the `TAILS1` command)
+
+Both servos move from 22.5° to 157.5° (position 1 to 7) and back, for 3 times; each cycle is (68 + 68) * 20 ms = 2.72 s long.
+
+**USERMOVE U1 P2 N3 A1A7 B1B7 L68L68**
+
+> **U1** Store into user preset 1  
+> **P2** The move consists of 2 points  
+> **N3** Repeat the sequence 3 times  
+> **A1A7** Servo 1 moves from 1 to 7 (157.5° to 22.5°)  
+> **B1B7** Servo 2 moves exactly as Servo 1  
+> **S68S68** Position 2 is reached in 68 * 20 ms = 1.36s; return to Position 1 in the same time  
+
+### Example 2 – Test Servos
+
+Moves servos in steps of 90° every 2 seconds; Servo 2 is delayed by 90°.
+
+**USERMOVE U2P4N3 A0A4A8A4 B4B8B4B0 S100S100S100S100**
+
+> **U2** Store into user preset 2  
+> **P4** The move consists of 4 points  
+> **N3** Repeat the sequence 3 times  
+> **A0A4A8A4** Move servo1 90° at a time, starting from 0°  
+> **B4B8B4B0** Move servo2 90° at a time, starting from 90°  
+> **S100S100S100S100** Each position is held for 100 * 20 ms = 2 s  
+
+## USERLEDS Examples
+
+### Example 1 – Beacon (same as the `LEDBEA` command)
+
+The Glow Tip LEDs light up for 100 ms every 2 s.
+
+**USERLEDS U1 P2 N5 A8A0 S5S95**
+
+> **U1** Store into user preset 1  
+> **P2** The pattern consists of 2 brightness points  
+> **N5** Repeat pattern 5 times  
+> **A8A0** Start at full brightness, then turn off  
+> **S5S95** On for 5 * 20 ms = 100 ms; off for 95 * 20ms = 1.9 s  
+
+### Example 2 – Fade in/out (similar to `LEDTRI`)
+
+The Glow Tip LEDs light up slowly, then dim until completely off; this is repeated 3 times.
+
+**USERLEDS U2 P2 N3 A0A8 L100L100**
+
+> **U2** Store into user preset 2  
+> **P2** The pattern consists of 2 brightness points  
+> **N3** Repeat pattern 3 times  
+> **A0A8** Start off, finish at full brightness  
+> **L100L100** Each brightness point is reached in 100 * 20 ms = 2 s
+
+## Autonomous Mode
+
+Defines a sequence of random moves, selected from any of three groups as below; interval between moves varies randomly
+from T1 to T2.
+
+| Group | Move Group Name | Move List |
+| ----- | --------------- | --------- |
+| 1 | Calm and Relaxed | Slow Wag 1, Slow Wag 2, Slow Wag 3 |
+| 2 | Fast and Excited | Fast Wag, Short Wag, Happy Wag, Erect |
+| 3 | Frustrated and Tense | Tremble 1, Tremble 2, Tremble Erect, High Wag |
+
+**AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<nnn\>**
+
+The tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively). The tail will stop completely after the time passed by the 3rd `T` parameter.
+
+Autonomous Mode is ended (after completing any ongoing move) if a BLE connection is made.
+
+**STOPAUTO**
+
+`STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
+
+Letter prefix Parameter type Range of values
+**G** Move Group (see table above) 1..3
+**T** Time in 1-second increments (15 ... 240 / 15 s ... 4 min)
+**T1** Minimum random pause between moves
+**T2** Maximum random pause between moves
+**T3** Total duration
+
+The parameter order is not important, except that the three `T` parameters are interpreted in the above order.
+
+#### Example
+
+**AUTOMODE T15 T60 T240 G1 G**
+
+## No-phone Mode
+
+No-phone mode is a feature exclusive of MiTail firmware 4.0 or greater.
+
+**AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<251 ... 254\>**
+
+No-phone Mode (NPM) will cause the tail to delay one to four minutes to wait for a BLE connection. If no BLE connection is made during that time, the tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
+
+No-phone Mode is suspended (after completing any ongoing move) if a BLE connection is made. It will resume after BLE is disconnected.
+
+**THISMODESTOPSTHENOPHONEMODEMODECOPYRIGHTGRUEWHOMADETHIS**
+
+Stops No-phone mode and disables it in NVS configuration (will be renamed in future).
