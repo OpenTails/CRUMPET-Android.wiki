@@ -93,6 +93,8 @@ defines the type of parameter (see table, below).
 the letters themselves act as separators, and it is recommended that no additional characters are used, as the serial buffer
 has a limited capacity and may not be able to store the whole instruction.
 
+[[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/USERMOVE graphical example.jpg|alt=USERMOVE graphical example]]
+
 ## USERTAIL Examples
 
 ### Example 1 – Slow Wag 1 (same as the `TAILS1` command)
