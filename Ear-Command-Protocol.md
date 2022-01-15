@@ -2,6 +2,10 @@ Command list for the Tail Company Ear Gear.
 
 Each system command generates a specific unique response.
 
+## Device Advertisement
+
+Device name is "`EarGear`".
+
 ## Ear Moves
 
 Each move command sent is `<COMMAND>` plus angle. It gets the same command returned from the ears with `<COMMAND> <VALUE> BEGIN`. When the move is done, `<COMMAND> <VALUE> END`. HOME defaults to 90 degrees.
