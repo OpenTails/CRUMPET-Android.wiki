@@ -33,11 +33,11 @@ If the attempt fails (such as the tail is not on or ready), a "Connection failed
 Click the two disconnected plugs to restart the connection process. When it's completed, the tail's serial console is available, and simple text commands can be sent.
 
 ## Sending Commands
-Commands are case-insensitive. In this example, the command "ver" is sent, and the reply is "3.2.11".
+Commands are case-sensitive. In this example, the command "VER" is sent, and the reply is "3.2.11".
 
 [[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/VER.jpg|alt=VER]]
 
-In this example, the command for a user-defined LED pattern is saved to Slot 1, with the reply "OK". The pattern is then commanded with "LEDUS1", with response "BEGIN LEDUS1 END LEDUS1"
+In this example, the command for a user-defined LED pattern is saved to Slot 1 using "USERLEDS U1P2N4A8A0S5S45", with the reply "OK". The pattern is then commanded with "LEDUS1", with response "BEGIN LEDUS1 END LEDUS1"
 
 [[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/LEDUS1.jpg|alt=LEDUS1]]
 
