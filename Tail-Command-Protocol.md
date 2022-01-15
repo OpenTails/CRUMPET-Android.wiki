@@ -1,12 +1,12 @@
 Command list for the Tail Company DIGITAiL and MiTail.
 
-All commands are case-sensitive. Trailing whitespace (e.g. NULL, CR, etc.) are ignored.
+All commands are case-sensitive. Trailing whitespace (e.g. `NULL`, `CR`, etc.) are ignored.
 
 ## Device Advertisement
 
-Device name is "(!)Tail1" for DIGITAiL, or "mitail" for MiTail.
+Device name is "`(!)Tail1`" for DIGITAiL, or "`mitail`" for MiTail.
 
-The Mitail BLE Device Service is 3af2108b-d066-42da-a7d4-55648fa0a9b6, RX Characteristic is 5bfd6484-ddee-4723-bfe6-b653372bbfd6, and the TX Characteristic is c6612b64-0087-4974-939e-68968ef294b0.
+The Mitail BLE Device Service is `3af2108b-d066-42da-a7d4-55648fa0a9b6`, RX Characteristic is `5bfd6484-ddee-4723-bfe6-b653372bbfd6`, and the TX Characteristic is `c6612b64-0087-4974-939e-68968ef294b0`.
 
 Note: You cannot use DIGITAiL when it is connected to the power supply. The MiTail can be used while charging (must be using a PD charger or powerbank).
 
