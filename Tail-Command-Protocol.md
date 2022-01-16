@@ -164,21 +164,17 @@ The Glow Tip LEDs light up slowly, then dim until completely off; this is repeat
 Defines a sequence of random moves, selected from any of three groups as below; interval between moves varies randomly
 from T1 to T2.
 
-| Group | Move Group Name | Move List |
-| ----- | --------------- | --------- |
-| 1 | Calm and Relaxed | Slow Wag 1, Slow Wag 2, Slow Wag 3 |
-| 2 | Fast and Excited | Fast Wag, Short Wag, Happy Wag, Erect |
-| 3 | Frustrated and Tense | Tremble 1, Tremble 2, Tremble Erect, High Wag |
-
 **AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<nnn\>**
 
 The tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively). The tail will stop completely after the time passed by the 3rd `T` parameter.
 
 Autonomous Mode is ended (after completing any ongoing move) if a BLE connection is made.
 
-**STOPAUTO**
-
-`STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
+| Group | Move Group Name | Move List |
+| ----- | --------------- | --------- |
+| 1 | Calm and Relaxed | Slow Wag 1, Slow Wag 2, Slow Wag 3 |
+| 2 | Fast and Excited | Fast Wag, Short Wag, Happy Wag, Erect |
+| 3 | Frustrated and Tense | Tremble 1, Tremble 2, Tremble Erect, High Wag |
 
 | Prefix | Parameter Type | Range of Values |
 | ------ | -------------- | --------------- |
@@ -190,9 +186,18 @@ Autonomous Mode is ended (after completing any ongoing move) if a BLE connection
 
 The parameter order is not important, except that the three `T` parameters are interpreted in the above order.
 
-#### Example
+**STOPAUTO**
 
-**AUTOMODE T15 T60 T240 G1 G**
+`STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
+
+### AUTOMODE Example
+
+**AUTOMODE T15T60T240 G1G2**
+
+> **T15** | 15-second minimum random pause between moves  
+> **T60** | 60-second (1 minute) maximum random pause between moves  
+> **T240** | 240-second (4 minutes) total duration of Autonomous Mode  
+> **G1G2** | Randomly select a move from groups 1 and 2  
 
 ## No-phone Mode
 
