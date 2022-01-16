@@ -176,6 +176,8 @@ Autonomous Mode is ended (after completing any ongoing move) if a BLE connection
 | 2 | Fast and Excited | Fast Wag, Short Wag, Happy Wag, Erect |
 | 3 | Frustrated and Tense | Tremble 1, Tremble 2, Tremble Erect, High Wag |
 
+The parameter order is not important, except that the three `T` parameters are interpreted in the order specified below.
+
 | Prefix | Parameter Type | Range of Values |
 | ------ | -------------- | --------------- |
 | **G** | Move Group (see table above) | 1 ... 3 |
@@ -184,7 +186,6 @@ Autonomous Mode is ended (after completing any ongoing move) if a BLE connection
 | **T2** | Maximum random pause between moves | |
 | **T3** | Total duration | |
 
-The parameter order is not important, except that the three `T` parameters are interpreted in the above order.
 
 **STOPAUTO**
 
