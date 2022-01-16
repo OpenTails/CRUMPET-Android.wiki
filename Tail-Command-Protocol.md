@@ -181,10 +181,9 @@ The parameter order is not important, except that the three `T` parameters are i
 | Prefix | Parameter Type | Range of Values |
 | ------ | -------------- | --------------- |
 | **G** | Move Group (see table above) | 1 ... 3 |
-| **T** | Time in 1-second increments | 15 ... 240 (15 s ... 4 min) |
-| **T1** | Minimum random pause between moves | |
-| **T2** | Maximum random pause between moves | |
-| **T3** | Total duration | |
+| **T1** | Minimum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
+| **T2** | Maximum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
+| **T3** | Total duration in 1-second increments | 15 ... 240 (15 s ... 4 min; 251 ... 254 are reserved, see No-Phone Mode, below) |
 
 
 **STOPAUTO**
@@ -195,10 +194,10 @@ The parameter order is not important, except that the three `T` parameters are i
 
 **AUTOMODE T15T60T240 G1G2**
 
-> **T15** | 15-second minimum random pause between moves  
-> **T60** | 60-second (1 minute) maximum random pause between moves  
-> **T240** | 240-second (4 minutes) total duration of Autonomous Mode  
-> **G1G2** | Randomly select a move from groups 1 and 2  
+> **T15** 15-second minimum random pause between moves  
+> **T60** 60-second (1 minute) maximum random pause between moves  
+> **T240** 240-second (4 minutes) total duration of Autonomous Mode  
+> **G1G2** Randomly select a move from groups 1 and 2  
 
 ## No-phone Mode
 
