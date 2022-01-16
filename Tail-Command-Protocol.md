@@ -76,7 +76,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing. Returns "`OK`". |
 | **THISMODESTOPSTHENOPHONEMODEMODECOPYRIGHTGRUEWHOMADETHIS** | Stops No-phone mode and disables it in NVS configuration (will be renamed in future). [MiTail FW >= 4.0] |
 
-## Send User Defined Tail Moves and LEDs Patterns
+## User-defined Tail Moves and LEDs Patterns
 
 Up to 4 user-defined move definitions and 4 LED patterns can be sent over the BT/BLE connection and assigned to user
 presets (callable with the `TAILU1` … `TAILU4` commands). These presets will be lost once the unit is powered off.
