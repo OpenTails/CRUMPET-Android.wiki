@@ -1,4 +1,4 @@
-Command list for the Tail Company Ear Gear.
+Command list for the Tail Company Ear Gear v1
 
 Each system command generates a specific unique response.
 
