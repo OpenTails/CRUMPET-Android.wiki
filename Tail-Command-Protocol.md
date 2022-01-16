@@ -180,12 +180,13 @@ Autonomous Mode is ended (after completing any ongoing move) if a BLE connection
 
 `STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
 
-Letter prefix Parameter type Range of values
-**G** Move Group (see table above) 1..3
-**T** Time in 1-second increments (15 ... 240 / 15 s ... 4 min)
-**T1** Minimum random pause between moves
-**T2** Maximum random pause between moves
-**T3** Total duration
+| Prefix | Parameter Type | Range of Values |
+| ------ | -------------- | --------------- |
+| **G** | Move Group (see table above) | 1 ... 3 |
+| **T** | Time in 1-second increments | 15 ... 240 (15 s ... 4 min) |
+| **T1** | Minimum random pause between moves | |
+| **T2** | Maximum random pause between moves | |
+| **T3** | Total duration | |
 
 The parameter order is not important, except that the three `T` parameters are interpreted in the above order.
 
