@@ -61,20 +61,20 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection). Returns "`SHUTDOWN BEGIN`". |
 | **USERMOVE** | See below. Returns "`OK`". |
 | **USERLEDS** | See below. Returns "`OK`". |
-| **VER** | Returns the firmware version number. [DIGITAIL: "`2.21`"; MiTail FW >= 4.0: "VER 4.0", followed by either "`GLOWTIP TRUE`", if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not. |
+| **VER** | Returns the firmware version number. [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`", if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not. |
 | **VERHW** | Returns the hardware version number. [MiTail: "`3.2`"] |
 
 ## Developer Commands (use at own risk)
 
 |   |   |
 | - | - |
-| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`"). [MiTail FW \>= 4.0] |
+| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`"). [MiTail FW \>= 4.0.0] |
 | **CONFRD** | **RE**ad configuration from NVS. |
 | **CONFWR** | **WR**ite configuration to NVS. |
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process. [MiTail only] |
 | **STOPAUTO** | **STOP AUTO**nomous Mode. Returns "`OK`". |
 | **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing. Returns "`OK`". |
-| **THISMODESTOPSTHENOPHONEMODEMODECOPYRIGHTGRUEWHOMADETHIS** | Stops No-phone mode and disables it in NVS configuration (will be renamed in future). [MiTail FW >= 4.0] |
+| **STOPNPM** | Stops No-phone mode and disables it in NVS configuration. [MiTail FW >= 4.0.0] |
 
 ## User-defined Tail Moves and LEDs Patterns
 
@@ -201,7 +201,7 @@ The parameter order is not important, except that the three `T` parameters are i
 
 ## No-phone Mode
 
-No-phone mode is a feature exclusive of MiTail firmware 4.0 or greater.
+No-phone mode is a feature exclusive of MiTail firmware 4.0.0 or greater.
 
 **AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<251 ... 254\>**
 
@@ -209,6 +209,6 @@ No-phone Mode (NPM) will cause the tail to delay one to four minutes to wait for
 
 No-phone Mode is suspended (after completing any ongoing move) if a BLE connection is made. It will resume after BLE is disconnected.
 
-**THISMODESTOPSTHENOPHONEMODEMODECOPYRIGHTGRUEWHOMADETHIS**
+**STOPNPM**
 
-Stops No-phone mode and disables it in NVS configuration (will be renamed in future).
+Stops No-phone mode and disables it in NVS configuration.
