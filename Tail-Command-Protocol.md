@@ -40,9 +40,9 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 |   |   |
 | - | - |
 | **LEDOFF** | **LED**s **OFF**  
-| **LEDREC** | **REC**tangle wave pattern (blink 1 second on, 1 second off).  
-| **LEDTRI** | **TRI**angle wave pattern (fade in 1 second, fade out 1 second).  
-| **LEDSAW** | **SAW**tooth wave pattern (fade in 2 seconds, off).  
+| **LEDREC** | **REC**tangle wave pattern (blink 1 second on, 1 second off)  
+| **LEDTRI** | **TRI**angle wave pattern (fade in 1 second, fade out 1 second)  
+| **LEDSAW** | **SAW**tooth wave pattern (fade in 2 seconds, off)  
 | **LEDSOS** | Morse **SOS**  
 | **LEDBEA** | **BEA**con (100ms on every 2 seconds)  
 | **LEDFLA** | **FLA**me  
@@ -56,25 +56,25 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 
 |   |   |
 | - | - |
-| **AUTOMOVE** | See below. Returns "`OK`". |
-| **PING** | Keepalive heartbeat (from application). Returns "`OK`". |
-| **SHUTDOWN** | Switches off the unit (will lose the BLE connection). Returns "`SHUTDOWN BEGIN`". |
-| **USERMOVE** | See below. Returns "`OK`". |
-| **USERLEDS** | See below. Returns "`OK`". |
-| **VER** | Returns the firmware version number. [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`", if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not. |
-| **VERHW** | Returns the hardware version number. [MiTail: "`3.2`"] |
+| **AUTOMOVE** | See below, returns "`OK`" |
+| **PING** | Keepalive heartbeat (from application), returns "`OK`" |
+| **SHUTDOWN** | Switches off the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
+| **USERMOVE** | See below, returns "`OK`" |
+| **USERLEDS** | See below, returns "`OK`" |
+| **VER** | Returns the firmware version number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not |
+| **VERHW** | Returns the hardware version number [MiTail: "`3.2`"] |
 
 ## Developer Commands (use at own risk)
 
 |   |   |
 | - | - |
-| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`"). [MiTail FW \>= 4.0.0] |
-| **CONFRD** | **RE**ad configuration from NVS. |
-| **CONFWR** | **WR**ite configuration to NVS. |
-| **OTA** | Starts firmware **O**ver **T**he **A**ir update process. [MiTail only] |
-| **STOPAUTO** | **STOP AUTO**nomous Mode. Returns "`OK`". |
-| **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing. Returns "`OK`". |
-| **STOPNPM** | Stops No-phone mode and disables it in NVS configuration. [MiTail FW >= 4.0.0] |
+| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`") [MiTail FW \>= 4.0.0] |
+| **CONFRD** | **RE**ad configuration from NVS |
+| **CONFWR** | **WR**ite configuration to NVS |
+| **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
+| **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" |
+| **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing, returns "`OK`" |
+| **STOPNPM** | Stops No-phone mode and disables it in NVS configuration [MiTail FW >= 4.0.0] |
 
 ## User-defined Tail Moves and LEDs Patterns
 
@@ -85,12 +85,13 @@ The two instructions used to send a tail move or a Glow Tip LED pattern definiti
 keyword (`USERMOVE` or `USERLEDS`) followed by a number of parameters. These are letter-number pairs, where the letter
 defines the type of parameter (see table, below).
 
-**USERMOVE U\<n\> P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+**USERMOVE U\<n\> [E\<nn\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
 **USERLEDS U\<n\> P\<nn\> N\<nnn\> A\<n\> A\<n\> … A\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
 
 | Prefix | Parameter Type | Range of Values for Moves | Range of Values for Glow Tip LEDs |
 | ------ | -------------- | ------------------------- | --------------------------------- |
 | **U** | User preset number | 1 ... 4 | 1 ... 4 |
+| **E** | Easing type [MiTail FW \>= 4.0.0] | 0 = Linear (no easing), 1 = Quadratic, 2 = Cubic,  3 = Quartic | N/A |
 | **P** | Number of points in the move or Glow Tip pattern | 1 ... 5 | 1 ... 32 |
 | **N** | Number of cycles (times the pattern will be repeated) | 0 ... 255 | 0 ... 255 |
 | **A** | Point for Servo 1 or brightness point for Glow Tip | 0 ... 8<br />0 -> 0 degrees<br />1 -> 22.5 degrees<br />2 -> 45 degrees<br />…<br />8 -> 180 degrees | 0..8<br />0 -> LEDs off<br />…<br />4 -> 50% intensity<br />…<br />8-> LEDs max intensity |
