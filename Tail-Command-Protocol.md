@@ -85,7 +85,7 @@ The two instructions used to send a tail move or a Glow Tip LED pattern definiti
 keyword (`USERMOVE` or `USERLEDS`) followed by a number of parameters. These are letter-number pairs, where the letter
 defines the type of parameter (see table, below).
 
-**USERMOVE U\<n\> [E\<nn\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+**USERMOVE U\<n\> [E\<n\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
 **USERLEDS U\<n\> P\<nn\> N\<nnn\> A\<n\> A\<n\> … A\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
 
 | Prefix | Parameter Type | Range of Values for Moves | Range of Values for Glow Tip LEDs |
