@@ -1,215 +1,104 @@
-Command list for the Tail Company DIGITAiL and MiTail.
+Command list for the Tail Company Ear Gear.
 
-All commands are case-sensitive. Trailing whitespace (e.g. `NULL`, `CR`, etc.) are ignored.
+Each system command generates a specific unique response.
 
 ## Device Advertisement
 
-Device name is "`(!)Tail1`" for DIGITAiL, or "`mitail`" for MiTail.
+Device name is "`EarGear`".
 
-The Mitail BLE Device Service is `3af2108b-d066-42da-a7d4-55648fa0a9b6`, RX Characteristic is `5bfd6484-ddee-4723-bfe6-b653372bbfd6`, and the TX Characteristic is `c6612b64-0087-4974-939e-68968ef294b0`.
+## Ear Moves
 
-Note: You cannot use DIGITAiL when it is connected to the power supply. The MiTail can be used while charging (must be using a PD charger or powerbank).
+Each move command sent is `<COMMAND>` plus angle. It gets the same command returned from the ears with `<COMMAND> <VALUE> BEGIN`. When the move is done, `<COMMAND> <VALUE> END`. HOME defaults to 90 degrees.
 
-## Tail Moves
-
-Moves return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
+All move commands sent with values outside ranges will be forced within range. Commands sent during a move will return "`BUSY`".
 
 |   |   |
 | - | - |
-| **TAILHM** | **H**o**M**e position |
-| **TAILS1** | **S**low wag **1** |
-| **TAILS2** | **S**low wag **2** |
-| **TAILS3** | **S**low wag **3** |
-| **TAILFA** | **FA**st wag |
-| **TAILSH** | **SH**ort wag |
-| **TAILHA** | **HA**ppy wag |
-| **TAILER** | **ER**ect |
-| **TAILEP** | **E**rect **P**ulse |
-| **TAILT1** | **T**remble **1** |
-| **TAILT2** | **T**remble **2** |
-| **TAILET** | **E**rect **T**rem |
-| **TAILU1** | **U**ser defined **1** |
-| **TAILU2** | **U**ser defined **2** |
-| **TAILU3** | **U**ser defined **3** |
-| **TAILU4** | **U**ser defined **4** |
-
-## Glow Tip LED Patterns
-
-LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
-
-|   |   |
-| - | - |
-| **LEDOFF** | **LED**s **OFF**  
-| **LEDREC** | **REC**tangle wave pattern (blink 1 second on, 1 second off)  
-| **LEDTRI** | **TRI**angle wave pattern (fade in 1 second, fade out 1 second)  
-| **LEDSAW** | **SAW**tooth wave pattern (fade in 2 seconds, off)  
-| **LEDSOS** | Morse **SOS**  
-| **LEDBEA** | **BEA**con (100ms on every 2 seconds)  
-| **LEDFLA** | **FLA**me  
-| **LEDSTR** | **STR**obe  
-| **LEDUS1** | **US**er defined **1**  
-| **LEDUS2** | **US**er defined **2**  
-| **LEDUS3** | **US**er defined **3**  
-| **LEDUS4** | **US**er defined **4**  
+| **EARHOME** |	Move servos to their **HOME** position |
+| **LETWIST** | **LE**ft **TWIST** |
+| **RITWIST** | **RI**ght **TWIST** |
+| **BOTWIST** | **BO**th **TWIST** |
+| **LETILT** | **LE**ft **TILT** |
+| **RITILT** | **RI**ght **TILT** |
+| **BOTILT** | **BO**th **TILT** |
+| **DSSP** | Followed by four values to send to all servos at once (e.g. "`DSSP aaa bbb ccc ddd`" where a = LETWIST, b = RITWIST, c = LETILT, d = RITILT); all four parameters must be sent |
+| **CASUAL MODE** | See Casual Mode, below |
+| **ENDCASUAL** | See Casual Mode, below |
+| **LISTEN IOS** | See Listen Mode, below |
+| **LISTEN FULL** | See Listen Mode, below |
+| **ENDLISTEN** | **END LISTEN** Mode, returns "`LISTEN OFF`" |
+| **MICBAL** | See Listen Mode, below |
+| **MICSWAP** | See Listen Mode, below |
 
 ## Other Commands
 
 |   |   |
 | - | - |
-| **AUTOMOVE** | See below, returns "`OK`" |
-| **PING** | Keepalive heartbeat (from application), returns "`OK`" |
-| **SHUTDOWN** | Switches off the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
-| **USERMOVE** | See below, returns "`OK`" |
-| **USERLEDS** | See below, returns "`OK`" |
-| **VER** | Returns the firmware version number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not |
-| **VERHW** | Returns the hardware version number [MiTail: "`3.2`"] |
+| **BATT** | Returns the integer value of the battery percentage (e.g. "61") |
+| **LTLIM** | **L**eft **T**wist **LIM**it (see Home and Limits, below) |
+| **RTLIM** | **R**ight **T**wist **LIM**it (See Home and Limits, below) |  
+| **LILIM** | **L**eft **T**ilt **LIM**it (see Home and Limits, below) |
+| **RILIM** | **R**ight **T**ilt **LIM**it (see Home and Limits, below) |
+| **PING** | Keepalive heartbeat (from application), returns "OK" |
+| **SET** | Set current servo position as Home |
+| **SHUTDOWN** | Switches off the unit (will lose the BLE connection) |
+| **VER** | Returns `VER` plus firmware version |
 
-## Developer Commands (use at own risk)
+## Casual Mode
 
-|   |   |
-| - | - |
-| **BATT** | Returns the integer value of the battery percentage (e.g. "`61`") [MiTail FW \>= 4.0.0] |
-| **CONFRD** | **RE**ad configuration from NVS (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0] |
-| **CONFWR** | **WR**ite configuration to NVS (e.g. "`CONFWR 4 5 40 15 40 3`") [MiTail FW \>= 4.0.0] |
-| **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
-| **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" |
-| **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing, returns "`OK`" |
-| **STOPNPM** | Stops No-phone mode and disables it in NVS configuration [MiTail FW >= 4.0.0] |
+**CASUAL MODE T\<n\>T\<nn\>**
 
-## User-defined Tail Moves and LEDs Patterns
+The tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
 
-Up to 4 user-defined move definitions and 4 LED patterns can be sent over the BT/BLE connection and assigned to user
-presets (callable with the `TAILU1` … `TAILU4` commands). These presets will be lost once the unit is powered off.
+**ENDCASUAL**
 
-The two instructions used to send a tail move or a Glow Tip LED pattern definition follow the same syntax and consist of a
-keyword (`USERMOVE` or `USERLEDS`) followed by a number of parameters. These are letter-number pairs, where the letter
-defines the type of parameter (see table, below).
+`ENDCASUAL` will abort the current Casual Mode after completing any ongoing move.
 
-**USERMOVE U\<n\> [E\<n\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
-**USERLEDS U\<n\> P\<nn\> N\<nnn\> A\<n\> A\<n\> … A\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+## Home and Limits
 
-| Prefix | Parameter Type | Range of Values for Moves | Range of Values for Glow Tip LEDs |
-| ------ | -------------- | ------------------------- | --------------------------------- |
-| **U** | User preset number | 1 ... 4 | 1 ... 4 |
-| **E** | Easing type [MiTail FW \>= 4.0.0] | 0 = Linear (no easing), 1 = Quadratic, 2 = Cubic,  3 = Quartic | N/A |
-| **P** | Number of points in the move or Glow Tip pattern | 1 ... 5 | 1 ... 32 |
-| **N** | Number of cycles (times the pattern will be repeated) | 0 ... 255 | 0 ... 255 |
-| **A** | Point for Servo 1 or brightness point for Glow Tip | 0 ... 8<br />0 -> 0 degrees<br />1 -> 22.5 degrees<br />2 -> 45 degrees<br />…<br />8 -> 180 degrees | 0..8<br />0 -> LEDs off<br />…<br />4 -> 50% intensity<br />…<br />8-> LEDs max intensity |
-| **B** | Point for Servo 2 | 0 ... 8 | (same as **A**) | N/A |
-| **S/L** | Time between the current point and the next (in 20 ms increments)<br />**S** will wait in the current position, then move to the next when the time has elapsed<br />**L** will gradually move from the current position to the next, over the time specified | 0 ... 127 (time * 20 ms) | 0 ... 127 (time * 20 ms) |
+**LTLIM**  
+**RTLIM**  
+**LILIM**  
+**RILIM**  
 
-#### Notes
-* Parameters of type **A**, **B**, **S** and **L** can appear in any order (e.g. `AABBSS`, `ABABSS`, `ABSABS`).
-* Parameters can be separated by any character that is not a number or a letter (e.g. space, comma, semicolon). However,
-the letters themselves act as separators, and it is recommended that no additional characters are used, as the serial buffer
-has a limited capacity and may not be able to store the whole instruction.
+Without parameters, the above will return current low and high limits for corresponding servo. Acceptable limits are from 1 to 180 degrees.
 
-[[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/USERMOVE graphical example.jpg|alt=USERMOVE graphical example]]
+**SET** saves the current positions of the servos as HOME position
 
-## USERTAIL Examples
+**LTLIM \<xxx\> \<yyy\>**  
+**RTLIM \<xxx\> \<yyy\>**  
+**LILIM \<xxx\> \<yyy\>**  
+**RILIM \<xxx\> \<yyy\>**  
 
-### Example 1 – Slow Wag 1 (same as the `TAILS1` command)
+Where _xxx_ and _yyy_ are low and high limits, respectively. Servos have limits set in firmware (25 to 160). Values outside this range are forced to the nearest maximum or minimum.
 
-Both servos move from 22.5° to 157.5° (position 1 to 7) and back, for 3 times; each cycle is (68 + 68) * 20 ms = 2.72 s long.
+## Auto Sleep
 
-**USERMOVE U1 P2 N3 A1A7 B1B7 L68L68**
+Ears sleep after 120 seconds (3 minutes) of inactivity. Power-off after 300 seconds (5 minutes) of inactivity.
+Note: Switching Listening Mode on suspends timers until listening mode off is triggered.
 
-> **U1** Store into user preset 1  
-> **P2** The move consists of 2 points  
-> **N3** Repeat the sequence 3 times  
-> **A1A7** Servo 1 moves from 1 to 7 (157.5° to 22.5°)  
-> **B1B7** Servo 2 moves exactly as Servo 1  
-> **S68S68** Position 2 is reached in 68 * 20 ms = 1.36s; return to Position 1 in the same time  
+## Battery
 
-### Example 2 – Test Servos
+Battery notifications are automatically sent every 5 percent. The `BATT` terminal command returns the numeric percentage. You can monitor the separate battery characteristic for 5 nice slices.
 
-Moves servos in steps of 90° every 2 seconds; Servo 2 is delayed by 90°.
+## Listen Mode
 
-**USERMOVE U2P4N3 A0A4A8A4 B4B8B4B0 S100S100S100S100**
+**LISTEN IOS**
 
-> **U2** Store into user preset 2  
-> **P4** The move consists of 4 points  
-> **N3** Repeat the sequence 3 times  
-> **A0A4A8A4** Move servo1 90° at a time, starting from 0°  
-> **B4B8B4B0** Move servo2 90° at a time, starting from 90°  
-> **S100S100S100S100** Each position is held for 100 * 20 ms = 2 s  
+For iOS, with triggered moves. 6 second moving cycle (3 s twisted + 3 s at home).
 
-## USERLEDS Examples
+**LISTEN FULL**
 
-### Example 1 – Beacon (same as the `LEDBEA` command)
+Verbose mode, no moves triggered. Update every 0.3 seconds. Negative values are right microphone, positive values are left.
 
-The Glow Tip LEDs light up for 100 ms every 2 s.
+**ENDLISTEN**
 
-**USERLEDS U1 P2 N5 A8A0 S5S95**
+Stop Listen Mode, returns "`LISTEN OFF`".
 
-> **U1** Store into user preset 1  
-> **P2** The pattern consists of 2 brightness points  
-> **N5** Repeat pattern 5 times  
-> **A8A0** Start at full brightness, then turn off  
-> **S5S95** On for 5 * 20 ms = 100 ms; off for 95 * 20ms = 1.9 s  
+**MICBAL**
 
-### Example 2 – Fade in/out (similar to `LEDTRI`)
+Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
 
-The Glow Tip LEDs light up slowly, then dim until completely off; this is repeated 3 times.
+**MICSWAP**
 
-**USERLEDS U2 P2 N3 A0A8 L100L100**
-
-> **U2** Store into user preset 2  
-> **P2** The pattern consists of 2 brightness points  
-> **N3** Repeat pattern 3 times  
-> **A0A8** Start off, finish at full brightness  
-> **L100L100** Each brightness point is reached in 100 * 20 ms = 2 s
-
-## Autonomous Mode
-
-Defines a sequence of random moves, selected from any of three groups as below; interval between moves varies randomly
-from T1 to T2.
-
-**AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<nnn\>**
-
-The tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively). The tail will stop completely after the time passed by the 3rd `T` parameter.
-
-Autonomous Mode is ended (after completing any ongoing move) if a BLE connection is made.
-
-| Group | Move Group Name | Move List |
-| ----- | --------------- | --------- |
-| 1 | Calm and Relaxed | Slow Wag 1, Slow Wag 2, Slow Wag 3 |
-| 2 | Fast and Excited | Fast Wag, Short Wag, Happy Wag, Erect |
-| 3 | Frustrated and Tense | Tremble 1, Tremble 2, Tremble Erect, High Wag |
-
-The parameter order is not important, except that the three `T` parameters are interpreted in the order specified below.
-
-| Prefix | Parameter Type | Range of Values |
-| ------ | -------------- | --------------- |
-| **G** | Move Group (see table above) | 1 ... 3 |
-| **T1** | Minimum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
-| **T2** | Maximum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
-| **T3** | Total duration in 1-second increments | 15 ... 240 (15 s ... 4 min; 251 ... 254 are reserved, see No-Phone Mode, below) |
-
-
-**STOPAUTO**
-
-`STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
-
-### AUTOMODE Example
-
-**AUTOMODE T15T60T240 G1G2**
-
-> **T15** 15-second minimum random pause between moves  
-> **T60** 60-second (1 minute) maximum random pause between moves  
-> **T240** 240-second (4 minutes) total duration of Autonomous Mode  
-> **G1G2** Randomly select a move from groups 1 and 2  
-
-## No-phone Mode
-
-No-phone mode is a feature exclusive of MiTail firmware 4.0.0 or greater.
-
-**AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<251 ... 254\>**
-
-No-phone Mode (NPM) will cause the tail to delay one to four minutes to wait for a BLE connection. If no BLE connection is made during that time, the tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
-
-No-phone Mode is suspended (after completing any ongoing move) if a BLE connection is made. It will resume after BLE is disconnected.
-
-**STOPNPM**
-
-Stops No-phone mode and disables it in NVS configuration.
+Swaps L and R microphones.
