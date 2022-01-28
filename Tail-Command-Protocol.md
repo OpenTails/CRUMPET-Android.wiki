@@ -61,7 +61,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
 | **USERMOVE** | See below, returns "`OK`" |
 | **USERLEDS** | See below, returns "`OK`" |
-| **VER** | Returns the firmware version number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not |
+| **VER** | Returns the firmware version number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not] |
 | **VERHW** | Returns the hardware version number [MiTail: "`3.2`"] |
 
 ## Developer Commands (use at own risk)
@@ -69,8 +69,8 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 |   |   |
 | - | - |
 | **BATT** | Returns the integer value of the battery percentage (e.g. "`61`") [MiTail FW \>= 4.0.0] |
-| **CONFRD** | **RE**ad configuration from NVS (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0] |
-| **CONFWR** | **WR**ite configuration to NVS (e.g. "`CONFWR 4 5 40 15 40 3`") [MiTail FW \>= 4.0.0] |
+| **CONFRD** | **RE**ad configuration from NVS (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
+| **CONFWR** | **WR**ite configuration to NVS (e.g. "`CONFWR 4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
 | **FORMATNVS** | **FORMAT** **NVS** (erase all contents of the default NVS partition) and reboot [MiTail FW \>= 4.0.0] |
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
 | **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" |
