@@ -15,5 +15,7 @@
 ## Product Manuals
 
 [DIGITAiL Product Manual](https://thetailcompany.com/digitail.pdf)
+
 [MiTail Product Manual](https://thetailcompany.com/mitail.pdf)
+
 [Ear Gear Product Manual](https://thetailcompany.com/eargear.pdf)
