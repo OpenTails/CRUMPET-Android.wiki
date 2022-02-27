@@ -56,7 +56,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 
 |   |   |
 | - | - |
-| **AUTOMOVE** | See below, returns "`OK`" |
+| **AUTOMODE** | See below, returns "`OK`" |
 | **PING** | Keepalive heartbeat (from application), returns "`OK`" |
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
 | **USERMOVE** | See below, returns "`OK`" |
