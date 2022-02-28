@@ -207,7 +207,7 @@ No-phone mode is a feature exclusive of MiTail firmware 4.0.0 or greater.
 
 **AUTOMODE G\<n\>\[G\<n\>\[G\<n\>\]\] T\<nnn\>T\<nnn\>T\<251 ... 254\>**
 
-No-phone Mode (NPM) will cause the tail to delay one to four minutes to wait for a BLE connection. If no BLE connection is made during that time, the tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
+No-phone Mode (NPM) will cause the tail to delay one to four minutes (based on the setting of the third `T` parameter of 25**1** through 25**4**) to wait for a BLE connection. If no BLE connection is made during that time, the tail will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
 
 No-phone Mode is suspended (after completing any ongoing move) if a BLE connection is made. It will resume after BLE is disconnected.
 
