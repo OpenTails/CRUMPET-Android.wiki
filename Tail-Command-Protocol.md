@@ -43,7 +43,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **LEDREC** | **REC**tangle wave pattern (blink 1 second on, 1 second off)  
 | **LEDTRI** | **TRI**angle wave pattern (fade in 1 second, fade out 1 second)  
 | **LEDSAW** | **SAW**tooth wave pattern (fade in 2 seconds, off)  
-| **LEDSOS** | Morse **SOS**  
+| **LEDSOS** | Morse **SOS** pattern  
 | **LEDBEA** | **BEA**con (100ms on every 2 seconds)  
 | **LEDFLA** | **FLA**me  
 | **LEDSTR** | **STR**obe  
