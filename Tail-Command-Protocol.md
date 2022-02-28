@@ -75,7 +75,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
 | **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" |
 | **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing, returns "`OK`" |
-| **STOPNPM** | Stops No-phone mode and disables it in NVS configuration [MiTail FW >= 4.0.0] |
+| **STOPNPM** | Stops No-phone Mode and disables it in NVS configuration [MiTail FW >= 4.0.0] |
 
 ## User-defined Tail Moves and LEDs Patterns
 
