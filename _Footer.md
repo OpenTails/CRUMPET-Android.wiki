@@ -1,1 +1,1 @@
-Copyright 2021 The Mechanical Tail Company Limited <info@thetailcompany.com>. All Rights Reserved.
+Copyright 2022 The Mechanical Tail Company Limited <info@thetailcompany.com>. All Rights Reserved.
