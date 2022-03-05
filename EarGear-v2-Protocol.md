@@ -97,3 +97,8 @@ Execute in a quiet room to re-baseline the microphone noise floor. Value stored 
 **MICSWAP**
 
 Swaps L and R microphones.
+
+NOTES
+
+We need some "on ear" moves to call up for NFM
+We need some speed control a la Grue Smoothing
