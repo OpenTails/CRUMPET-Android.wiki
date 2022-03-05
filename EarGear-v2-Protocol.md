@@ -102,3 +102,5 @@ NOTES
 
 We need some "on ear" moves to call up for NFM
 We need some speed control a la Grue Smoothing
+We need to explore OTA updates, although this may be silly.
+If not, firmware upgrades using USB
