@@ -89,7 +89,7 @@ Battery notifications are automatically sent every 5 percent. The `BATT` termina
 
 ## Listen Mode
 
-**LISTEN IOS**
+**LISTEN iOS**
 
 For iOS, with triggered moves. 6 second moving cycle (3 s twisted + 3 s at home). Will trigger moves marked for Listening so they correspond with the sound direction.
 
