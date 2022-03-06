@@ -111,7 +111,7 @@ Swaps L and R microphones.
 
 NOTES
 
-We need some "on ear" moves to call up for NFM. And some will be marked for listening mode, to correspond with left or right sounds.
+We need some "on ear" moves to call up for NFM, iOS Casual mode and iOS Listen mode. And some of these moves will be marked for listening mode, to correspond with left or right sounds.
 We need some speed control a la Grue Smoothing.
 We need to explore OTA updates, although this may be silly.
 If not, firmware upgrades using USB. Please check the existing source. Much of this is already there.
