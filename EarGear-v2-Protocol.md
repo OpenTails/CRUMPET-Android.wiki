@@ -1,5 +1,8 @@
+## Differences between models
+
+The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the size significantly, in order to make the ears more versatile. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit.
+
 Command list for **Ear Gear v2**
-The Tail Company
 
 Each system command generates a specific unique response.
 
