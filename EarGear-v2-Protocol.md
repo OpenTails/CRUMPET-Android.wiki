@@ -6,7 +6,7 @@ Each system command generates a specific unique response.
 ## Device Advertisement
 
 Device name is "`EG2`".
-There is / should be a battery characteristic.
+There is / should be a battery characteristic too.
 
 ## Ear Moves
 
