@@ -1,10 +1,12 @@
-Command list for the Tail Company Ear Gear v2
+Command list for **Ear Gear v2**
+The Tail Company
 
 Each system command generates a specific unique response.
 
 ## Device Advertisement
 
 Device name is "`EG2`".
+There is / should be a battery characteristic.
 
 ## Ear Moves
 
@@ -39,11 +41,17 @@ All move commands sent with values outside ranges will be forced within range. C
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection). |
 | **VER** | Returns `VER` plus firmware version. |
 
-## Casual Mode
+## Why do we have iOS specific modes?
+
+iOS doesn't like processes running in the background, when the app is minimized. So that wearers can continue to enjoy their gear in this situation, we ask EarGear to start, run and stop special modes until the app is foregrounded again. Android does not have this issue and can continue to talk to the gear via its service, even when backgrounded. For both iOS only modes to work, a table of moves needs to be created in EarGear. These moves are below
+
+## Moves
+
+## iOS Casual Mode
 
 **CASUAL MODE T\<n\>T\<nn\>**
 
-The Ears will select a random move from the specified group(s), pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
+The Ears will select a random move from the move library, pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
 
 **ENDCASUAL**
 
@@ -80,11 +88,11 @@ Battery notifications are automatically sent every 5 percent. The `BATT` termina
 
 **LISTEN IOS**
 
-For iOS, with triggered moves. 6 second moving cycle (3 s twisted + 3 s at home).
+For iOS, with triggered moves. 6 second moving cycle (3 s twisted + 3 s at home). Will trigger moves marked for Listening so they correspond with the sound direction.
 
 **LISTEN FULL**
 
-Verbose mode, no moves triggered. Update every 0.3 seconds. Negative values are right microphone, positive values are left.
+Verbose mode, no moves triggered. Update every 0.3 seconds. Negative values are right mic, positive values are left mic.
 
 **ENDLISTEN**
 
@@ -100,7 +108,7 @@ Swaps L and R microphones.
 
 NOTES
 
-We need some "on ear" moves to call up for NFM
-We need some speed control a la Grue Smoothing
+We need some "on ear" moves to call up for NFM. And some will be marked for listening mode, to correspond with left or right sounds.
+We need some speed control a la Grue Smoothing.
 We need to explore OTA updates, although this may be silly.
 If not, firmware upgrades using USB. Please check the existing source. Much of this is already there.
