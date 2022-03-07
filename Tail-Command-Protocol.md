@@ -68,9 +68,9 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 
 |   |   |
 | - | - |
-| **BATT** | Returns the integer value of the **BATT**ery percentage (e.g. "`61`") [MiTail FW \>= 4.0.0] |
-| **CONFRD** | **CONF**Iguration **RE**ad from NVS (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
-| **CONFWR** | **CONF**Iguration **WR**ite to NVS (e.g. "`CONFWR 4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
+| **BATT** | **BATT**ery percentage, returns the integer value of estimated battery capacity remaining  (e.g. "`61`") [MiTail FW \>= 4.0.0] |
+| **CONFRD** | **CONF**Iguration **RE**ad from NVS, returns space-delimited configuration parameters (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
+| **CONFWR** | **CONF**Iguration **WR**ite to NVS (e.g. "`CONFWR 4 5 40 15 40 3`"), returns "`OK`" [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
 | **FORMATNVS** | **FORMAT** **NVS** (erase all contents of the default NVS partition) and reboot [MiTail FW \>= 4.0.0] |
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
 | **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" followed by "`AUTO END`" |
