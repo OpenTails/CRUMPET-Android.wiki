@@ -73,9 +73,9 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **CONFWR** | **CONF**Iguration **WR**ite to NVS (e.g. "`CONFWR 4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
 | **FORMATNVS** | **FORMAT** **NVS** (erase all contents of the default NVS partition) and reboot [MiTail FW \>= 4.0.0] |
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
-| **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" |
+| **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" followed by "`AUTO END`" |
 | **TASKU** | Prints to the hardware serial console the minimum amount in words of remaining stack space that was available to the task since the task started executing, returns "`OK`" |
-| **STOPNPM** | **STOP** **N**o-**P**hone **M**ode and disables it in NVS configuration [MiTail FW >= 4.0.0] |
+| **STOPNPM** | **STOP** **N**o-**P**hone **M**ode and disables it in NVS configuration, returns "`OK`" followed by "`AUTO END`" [MiTail FW >= 4.0.0] |
 
 ## User-defined Tail Moves and LEDs Patterns
 
