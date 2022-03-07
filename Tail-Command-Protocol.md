@@ -58,11 +58,11 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | - | - |
 | **AUTOMODE** | See below, returns "`OK`" |
 | **PING** | Keepalive heartbeat (from application), returns "`OK`" |
-| **SHUTDOWN** | Switches off the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
+| **SHUTDOWN** | **SHUT DOWN** the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
 | **USERMOVE** | See below, returns "`OK`" |
 | **USERLEDS** | See below, returns "`OK`" |
-| **VER** | Returns the firmware version number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not] |
-| **VERHW** | Returns the hardware version number [MiTail: "`3.2`"] |
+| **VER** | Returns the firmware **VER**sion number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not] |
+| **VERHW** | Returns **VER**sion of the **H**ard**W**are [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`"] |
 
 ## Developer Commands (use at own risk)
 
