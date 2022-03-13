@@ -4,7 +4,9 @@
 
 [Tail Command Protocol](Tail-Command-Protocol)
 
-[Ear Command Protocol](Ear-Command-Protocol)
+[v1 Ear Command Protocol](EarGear-v1-Protocol)
+
+[v2 Ear Command Protocol](EarGear-v2-Protocol)
 
 ## Using A Terminal
 
