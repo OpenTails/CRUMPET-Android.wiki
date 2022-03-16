@@ -8,7 +8,36 @@ Device name is "`(!)Tail1`" for DIGITAiL, or "`mitail`" for MiTail.
 
 The Mitail BLE Device Service is `3af2108b-d066-42da-a7d4-55648fa0a9b6`, RX Characteristic is `5bfd6484-ddee-4723-bfe6-b653372bbfd6`, and the TX Characteristic is `c6612b64-0087-4974-939e-68968ef294b0`.
 
-Note: You cannot use DIGITAiL when it is connected to the power supply. The MiTail can be used while charging (must be using a PD charger or powerbank).
+Note: You **cannot** use DIGITAiL when it is connected to the power supply. The MiTail **can** be used while charging (must be using a PD charger or powerbank).
+
+## MiTail Device Indicators
+
+### Blue LED
+
+The Blue LED (D4) has five states:
+
+1. **Off** when powered off.
+2. **Blink on-off** when BLE is disconnected.
+3. **Fade-off** when BLE is disconnected and Autonomous Mode (either iOS Casual Mode or No-phone Mode, see below) is active.
+4. **Constant on** when BLE is connected.
+5. **Fade-on** when BLE is connected and Autonomous Mode is active.
+
+### Red LED
+
+The Red LED (D5) has four states:
+
+1. **Off** during normal operation.
+2. **Breathing** speed proportional to charge level while charging (faster -> higher charge level).
+3. **Constant on** when charging complete.
+4. **Short flash** on, followed by pause to indicate a low (<= 10%) battery condition.
+
+### Green LED
+
+The Green LED (D8) is not visible with the MiTail case closed, and is not normally viewable by the end user. The LED is a visual indicator for the `STAT` pin of the battery charger:
+
+1. **Constant on** is charge in progress.
+2. **Off** is charge completed.
+3. **Blink on-off** indicates a fault condition.
 
 ## Tail Moves
 
