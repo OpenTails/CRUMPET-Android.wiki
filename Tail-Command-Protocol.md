@@ -61,7 +61,8 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **SHUTDOWN** | **SHUT DOWN** the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
 | **USERMOVE** | See below, returns "`OK`" |
 | **USERLEDS** | See below, returns "`OK`" |
-| **VER** | Returns the firmware **VER**sion number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "VER 4.0.0", followed by either "`GLOWTIP TRUE`" if a Glow Tip is connected, or "`GLOWTIP FALSE`" if one is not] |
+| **VER** | Returns the firmware **VER**sion number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "`VER 4.0.0`", followed by a second message, either "`GLOWTIP FALSE`" if a Glow Tip is not connected, or "`GLOWTIP TRUE`" if one is] |
+| **VERA** | Returns the firmware **VER**sion number for use by the iOS app [MiTail FW >= 4.0.3: "`VER 4.0.3 [GT0\|GT1]`", ("`GT0`" if a Glow Tip is not connected, or "`GT1`" if one is)] |
 | **VERHW** | Returns **VER**sion of the **H**ard**W**are [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`"] |
 
 ## Developer Commands (use at own risk)
@@ -70,7 +71,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | - | - |
 | **BATT** | **BATT**ery percentage, returns the integer value of estimated battery capacity remaining  (e.g. "`61`") [MiTail FW \>= 4.0.0] |
 | **CONFRD** | **CONF**Iguration **RE**ad from NVS, returns space-delimited configuration parameters (e.g. "`4 5 40 15 40 3`") [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
-| **CONFWR** | **CONF**Iguration **WR**ite to NVS (e.g. "`CONFWR 4 5 40 15 40 3`"), returns "`OK`" [MiTail FW \>= 4.0.0: ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM] |
+| **CONFWR** | **CONF**Iguration **WR**ite to NVS (e.g. "`CONFWR 4 5 40 15 40 3`"), returns "`OK`" [MiTail FW \>= 4.0.0: _ver minsToSleep minsToNPM minNPMPauseSec maxNPMPauseSec groupsNPM_] |
 | **FORMATNVS** | **FORMAT** **NVS** (erase all contents of the default NVS partition) and reboot [MiTail FW \>= 4.0.0] |
 | **OTA** | Starts firmware **O**ver **T**he **A**ir update process [MiTail only] |
 | **STOPAUTO** | **STOP AUTO**nomous Mode, returns "`OK`" followed by "`AUTO END`" |
