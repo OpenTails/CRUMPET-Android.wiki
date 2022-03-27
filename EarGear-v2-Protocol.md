@@ -48,7 +48,7 @@ All move commands sent with values outside ranges will be forced within range. C
 
 iOS doesn't like processes running in the background, when the app is minimized. So that wearers can continue to enjoy their gear in this situation, we ask EarGear to start, run and stop special modes until the app is foregrounded again. Android does not have this issue and can continue to talk to the gear via its service, even when backgrounded. For both iOS only modes to work, a table of moves needs to be created in EarGear. These moves are below
 
-## Moves
+## Internal Moves
 
 HeadTiltL : "RITWIST 20, pause 1 second, EarHome"  
 HeadTiltR : "LETWIST 20, pause 1 second, EarHome"
