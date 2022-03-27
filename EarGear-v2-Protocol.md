@@ -108,8 +108,7 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
 
 
-NOTES
+**NOTES**
 
-We need some "on ear" moves to call up for NFM, iOS Casual mode and iOS Listen mode. And some of these moves will be marked for listening mode, to correspond with left or right sounds.
 We need some speed control a la Grue Smoothing and some speed choices, to avoid constant "twitch."
 We need to explore OTA updates
