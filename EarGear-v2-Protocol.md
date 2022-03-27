@@ -54,6 +54,7 @@ iOS doesn't like processes running in the background, when the app is minimized.
 
 HeadTiltL : "RITWIST 20, pause 1 second, EarHome"  
 HeadTiltR : "LETWIST 20, pause 1 second, EarHome"
+
 Sound : "BOTWIST 30, pause 1 second, EarHome"
 
 ## iOS Casual Mode
