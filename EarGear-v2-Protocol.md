@@ -1,6 +1,6 @@
 ## Difference between EG v1 and v2
 
-The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the physical size of the gear significantly. This was done primarily to make the ears more versatile when dressing them. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit.
+The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the physical size of the gear significantly. This was done primarily to make the ears more versatile when dressing them. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit. Also, despite there being 2 mics on the PCB, EG2 does not do analysis of sound direction at this time.
 
 Command list for **Ear Gear v2**
 
@@ -50,6 +50,8 @@ iOS doesn't like processes running in the background, when the app is minimized.
 
 ## Moves
 
+
+
 ## iOS Casual Mode
 
 **CASUAL MODE T\<n\>T\<nn\>**
@@ -91,11 +93,11 @@ Battery notifications are automatically sent every 5 percent. The `BATT` termina
 
 **LISTEN iOS**
 
-For iOS, with triggered moves. 6 second moving cycle (3 s twisted + 3 s at home). Will trigger moves marked for Listening so they correspond with the sound direction.
+In this mode, once a sound is detected, the firmware will autotrigger a move from the internal list.
 
 **LISTEN FULL**
 
-Verbose mode, no moves triggered. Update every 0.3 seconds. Negative values are right mic, positive values are left mic.
+In this mode, no moves are triggered. Firmware responds with "LISTENFULL BANG" allowing the app to decide what move to send. 
 
 **ENDLISTEN**
 
@@ -105,13 +107,9 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 
 Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
 
-**MICSWAP**
-
-Swaps L and R microphones.
 
 NOTES
 
 We need some "on ear" moves to call up for NFM, iOS Casual mode and iOS Listen mode. And some of these moves will be marked for listening mode, to correspond with left or right sounds.
-We need some speed control a la Grue Smoothing.
-We need to explore OTA updates, although this may be silly.
-If not, firmware upgrades using USB. Please check the existing source. Much of this is already there.
+We need some speed control a la Grue Smoothing and some speed choices, to avoid constant "twitch."
+We need to explore OTA updates
