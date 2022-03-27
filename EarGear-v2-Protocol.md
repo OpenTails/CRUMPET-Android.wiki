@@ -2,8 +2,6 @@
 
 The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the physical size of the gear significantly. This was done primarily to make the ears more versatile when dressing them. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit. Also, despite there being 2 mics on the PCB, EG2 does not do analysis of sound direction at this time.
 
-No Phone Mode starts automatically after 2 minutes of not connecting over BLE. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off.
-
 Command list for **EarGear v2**
 
 Each system command generates a specific unique response.
@@ -45,6 +43,10 @@ All move commands sent with values outside ranges will be forced within range. C
 | **SET** | Set current servo position as Home. |
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection). |
 | **VER** | Returns `VER` plus firmware version. |
+
+## No Phone Mode
+
+No Phone Mode starts automatically after 2 minutes of not connecting over BLE. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off.
 
 ## Why do we have iOS specific modes?
 
