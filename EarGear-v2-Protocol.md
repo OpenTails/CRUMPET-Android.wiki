@@ -2,9 +2,9 @@
 
 The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the physical size of the gear significantly. This was done primarily to make the ears more versatile when dressing them. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit. Also, despite there being 2 mics on the PCB, EG2 does not do analysis of sound direction at this time.
 
-Command list for **EarGear v2**
+## Power button
 
-Each system command generates a specific unique response.
+A press of 3 seconds shuts down EarGear
 
 ## Device Advertisement
 
@@ -12,6 +12,10 @@ Device name is "`EG2`".
 There is / should be a battery characteristic too.
 
 ## Ear Moves
+
+Command list for **EarGear v2**
+
+Each system command generates a specific unique response.
 
 Each move command sent is `<COMMAND>` plus angle. It gets the same command returned from the ears with `<COMMAND> <VALUE> BEGIN`. When the move is done, `<COMMAND> <VALUE> END`. HOME defaults to 90 degrees.
 
