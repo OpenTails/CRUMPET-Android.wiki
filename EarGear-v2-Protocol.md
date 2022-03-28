@@ -35,6 +35,8 @@ All move commands sent with values outside ranges will be forced within range. C
 | **ENDLISTEN** | **END LISTEN** Mode. Returns "`LISTEN OFF`". |
 | **MICBAL** | See Listen Mode, below. |
 | **MICSWAP** | See Listen Mode, below. |
+| **TILT_MODE** | Start Tilt Mode |
+| **END_TILT_MODE** | End Tilt Mode |
 
 ## Other Commands
 
@@ -117,7 +119,6 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 **MICBAL**
 
 Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
-
 
 **NOTES**
 
