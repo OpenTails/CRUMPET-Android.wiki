@@ -120,6 +120,8 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 
 Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
 
+## Tilt Mode
+
 **TILT MODE**
 
 
