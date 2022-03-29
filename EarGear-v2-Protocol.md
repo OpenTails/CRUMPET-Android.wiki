@@ -33,10 +33,10 @@ All move commands sent with values outside ranges will be forced within range. C
 | **LISTEN IOS** | See Listen Mode, below. |
 | **LISTEN FULL** | See Listen Mode, below. |
 | **ENDLISTEN** | **END LISTEN** Mode. Returns "`LISTEN OFF`". |
-| **MICBAL** | See Listen Mode, below. |
-| **MICSWAP** | See Listen Mode, below. |
-| **TILT_MODE** | Start Tilt Mode |
-| **END_TILT_MODE** | End Tilt Mode |
+| **MICBAL** | See Listen Mode, below |
+| **MICSWAP** | See Listen Mode, below |
+| **TILTMODE** | Start Tilt Mode, below |
+| **ENDTILTMODE** | End Tilt Mode, below |
 
 ## Other Commands
 
@@ -110,7 +110,7 @@ In this mode, once a sound is detected, the firmware will autotrigger a move fro
 
 **LISTEN FULL**
 
-In this mode, no moves are triggered. Firmware responds with "LISTENFULL BANG" allowing the app to decide what move to send. 
+In this mode, no moves are triggered. Firmware responds with "LISTENFULL BANG" allowing the app to decide what move to send.
 
 **ENDLISTEN**
 
@@ -119,6 +119,23 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 **MICBAL**
 
 Execute in a quiet room to re-baseline the microphone noise floor. Value stored in flash.
+
+**TILT MODE**
+
+
+TILTMODE START
+returns TILTMODE ON
+
+ENDTILTMODE
+returns TILTMODE OFF
+
+ears detect a tilt in one of the directions and send
+
+TILT LEFT
+TILT RIGHT
+TILT FORWARD
+TILT BACKWARD
+TILT SHAKE
 
 **NOTES**
 
