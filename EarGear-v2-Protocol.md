@@ -139,6 +139,8 @@ TILT FORWARD
 TILT BACKWARD
 TILT SHAKE
 
+When the device starts up, it reads a number of accelerometer values over 5 seconds and averages them to be the "stable" tilt. After that, a tilt of 20 degrees either way causes a tilt / movement.
+
 **NOTES**
 
 We need some speed control a la Grue Smoothing and some speed choices, to avoid constant "twitch."
