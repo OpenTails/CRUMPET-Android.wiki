@@ -34,7 +34,6 @@ All move commands sent with values outside ranges will be forced within range. C
 | **LISTEN FULL** | See Listen Mode, below. |
 | **ENDLISTEN** | **END LISTEN** Mode. Returns "`LISTEN OFF`". |
 | **MICBAL** | See Listen Mode, below |
-| **MICSWAP** | See Listen Mode, below |
 | **TILTMODE** | Start Tilt Mode, below |
 | **ENDTILTMODE** | End Tilt Mode, below |
 
