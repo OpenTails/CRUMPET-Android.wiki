@@ -9,7 +9,7 @@ A press of 3 seconds shuts down EarGear
 ## Device Advertisement
 
 Device name is "`EG2`".
-There is / should be a battery characteristic too.
+There is a battery characteristic too.
 
 ## Ear Moves
 
