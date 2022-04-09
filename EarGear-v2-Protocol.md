@@ -51,7 +51,7 @@ All move commands sent with values outside ranges will be forced within range. C
 
 ## No Phone Mode
 
-No Phone Mode starts automatically after 2 minutes of not connecting over BLE. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off. The blue LED blinks very rapidly to indicate it is in No Phone Mode
+No Phone Mode starts automatically after 2 minutes of not connecting over BLE. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off - there is no automatic power off during NPM. The blue LED blinks very rapidly to indicate it is in No Phone Mode
 
 ## Why do we have iOS specific modes?
 
