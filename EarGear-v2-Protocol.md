@@ -36,6 +36,10 @@ All move commands sent with values outside ranges will be forced within range. C
 | **MICBAL** | See Listen Mode, below |
 | **TILTMODE** | Start Tilt Mode, below |
 | **ENDTILTMODE** | End Tilt Mode, below |
+| **SPEED FAST** | See Speed control, below |
+| **SPEED SLOW** | 
+| **SPEED SAVE** | 
+| **SPEED LOAD** | 
 
 ## Other Commands
 
