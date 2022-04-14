@@ -119,7 +119,8 @@ In this mode, no moves are triggered. Firmware responds with "LISTENFULL BANG" a
 
 Stop Listen Mode, returns "`LISTEN OFF`".
 
-**SPEED CONTROL**
+##SPEED CONTROL
+
 EarGear has a global speed control. SPEED FAST is the default speed for all moves. There is a second slower mode, switched on by sending "SPEED SLOW." When sent, all moves change to that to a slower speed. Its a toggle and once changed, all moves after are at the new speed.
 SPEED SAVE writes the value to NVM.
 SPEED SLOW
