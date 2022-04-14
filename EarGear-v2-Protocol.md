@@ -37,9 +37,9 @@ All move commands sent with values outside ranges will be forced within range. C
 | **TILTMODE** | Start Tilt Mode, below |
 | **ENDTILTMODE** | End Tilt Mode, below |
 | **SPEED FAST** | See Speed control, below |
-| **SPEED SLOW** | 
-| **SPEED SAVE** | 
-| **SPEED LOAD** | 
+| **SPEED SLOW** | See Speed control, below |
+| **SPEED SAVE** | See Speed control, below |
+| **SPEED LOAD** | See Speed control, below |
 
 ## Other Commands
 
