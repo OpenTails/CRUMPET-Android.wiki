@@ -121,13 +121,17 @@ Stop Listen Mode, returns "`LISTEN OFF`".
 
 ## SPEED CONTROL
 
-EarGear has a global speed control. 
-SPEED FAST is the default speed for all moves. There is a second slower mode, switched on by sending "SPEED SLOW." When sent, all moves change to that to a slower speed. Its a toggle and once changed, all moves after are at the new speed.
-SPEED SAVE writes the value to NVM.
+EarGear has a global speed control.
+SPEED SLOW is the default speed for all moves. There is a second faster mode, switched on by sending "SPEED FAST" 
+When sent, all moves change to that to a faster speed. 
+Its a toggle and once changed, all moves after are at the new speed.
+SPEED SAVE writes the value to NVM
 "SPEED SLOW" - response "SLOW ON"
 "SPEED FAST" - response "FAST ON"
 "SPEED SAVE" - response "SPEED SAVED"
+
 SPEED LOAD will revert back to what is written in NVM.
+Please note that inbuilt sound reactive moves are always SPEED FAST
 
 ## Tilt Mode
 
