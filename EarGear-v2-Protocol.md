@@ -55,7 +55,9 @@ All move commands sent with values outside ranges will be forced within range. C
 
 ## No Phone Mode
 
-No Phone Mode starts immediately when EarGear is powered on. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off or a connection is made to the app. There is no automatic power off during NPM. The blue LED blinks to indicate it is in No Phone Mode.
+No Phone Mode starts immediately when EarGear is powered on. In this mode, both tilt sensing and sound sensing (iOS versions) are live. It is ended when the power goes off or a connection is made to the app. The blue LED blinks to indicate it is in No Phone Mode.
+
+EarGear will power off after 5 minutes of inactivity in No Phone Mode.
 
 ## Why do we have iOS specific modes?
 
