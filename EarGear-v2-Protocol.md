@@ -4,7 +4,7 @@ The main difference between EarGear v1 and v2  is that v2 has no tilt servos, re
 
 ## Power button
 
-A press of 3 seconds shuts down EarGear
+A press of 5 seconds shuts down EarGear
 
 ## Device Advertisement
 
@@ -99,8 +99,7 @@ Where _xxx_ and _yyy_ are low and high limits, respectively. Servos have limits 
 
 ## Auto Sleep
 
-Ears sleep after 120 seconds (3 minutes) of inactivity. Power-off after 300 seconds (5 minutes) of inactivity.
-Note: Switching Listening Mode on suspends timers until listening mode off is triggered.
+Ears sleep after 120 seconds (5 minutes) of inactivity. Power-off after 300 seconds (5 minutes) of inactivity.
 
 ## Battery
 
@@ -155,7 +154,3 @@ TILT SHAKE
 
 When the device starts up, it reads a number of accelerometer values over 5 seconds and averages them to be the "stable" tilt. After that, a tilt of 20 degrees either way causes a tilt / movement.
 
-**NOTES**
-
-We need some speed control a la Grue Smoothing and some speed choices, to avoid constant "twitch."
-We need to explore OTA updates
