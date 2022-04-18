@@ -4,7 +4,8 @@ The main difference between EarGear v1 and v2  is that v2 has no tilt servos, re
 
 ## Power button
 
-A press of 5 seconds shuts down EarGear
+
+A press of 2-3 seconds starts up and shuts down EarGear
 
 ## Device Advertisement
 
