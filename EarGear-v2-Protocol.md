@@ -1,4 +1,4 @@
-## Differences between EG v1 and v2
+## Differences between v1 and v2
 
 The main difference between EarGear v1 and v2  is that v2 has no tilt servos, reducing the physical size of the gear significantly. This was done primarily to make the ears more versatile when dressing them. It also improves battery life and weight. All parts are now injection molded, and the microcontroller has been changed, requiring no external controller unit. Also, despite there being 2 mics on the PCB, EG2 does not do analysis of sound direction at this time.
 
