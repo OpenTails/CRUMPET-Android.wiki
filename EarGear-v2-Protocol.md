@@ -150,7 +150,6 @@ TILT LEFT
 TILT RIGHT
 TILT FORWARD
 TILT BACKWARD
-TILT SHAKE
 
 When the device starts up, it reads a number of accelerometer values over 5 seconds and averages them to be the "stable" tilt. After that, a tilt of 20 degrees either way causes a tilt / movement.
 
