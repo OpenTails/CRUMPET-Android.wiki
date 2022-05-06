@@ -92,7 +92,7 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 | **USERLEDS** | See below, returns "`OK`" |
 | **VER** | Returns the firmware **VER**sion number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "`VER 4.0.0`", followed by a second message, either "`GLOWTIP FALSE`" if a Glow Tip is not connected, or "`GLOWTIP TRUE`" if one is] |
 | **VERA** | Returns the firmware **VER**sion number for use by the iOS app [MiTail FW >= 4.0.3: "`VER 4.0.3 [GT0\|GT1]`", ("`GT0`" if a Glow Tip is not connected, or "`GT1`" if one is)] |
-| **VERHW** | Returns **VER**sion of the **H**ard**W**are [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`", MiTail FW \>= 4.0.5: "`LEGACY MITAIL`" | "`3.4`"] |
+| **VERHW** | Returns **VER**sion of the **H**ard**W**are [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`", MiTail FW \>= 4.0.5: "`LEGACY MITAIL`" | "`MITAIL x.x`"] |
 
 ## Developer Commands (use at own risk)
 
