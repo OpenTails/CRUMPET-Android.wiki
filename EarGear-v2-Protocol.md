@@ -52,6 +52,8 @@ All move commands sent with values outside ranges will be forced within range. C
 | **SET** | Set current servo position as Home. |
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection). |
 | **VER** | Returns `VER` plus firmware version. |
+| **VERA** | Returns `VER` plus firmware version in a shorter format, for iOS devices |
+| **OTA** | For flashing the main partition with new code. |
 
 ## No Phone Mode
 
