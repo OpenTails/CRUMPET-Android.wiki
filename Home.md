@@ -10,7 +10,7 @@
 
 In addition to these commands, MiTail and EarGear can update its firmware, using the OTA command. For details, come and talk to us on [Telegram](https://t.me/+SYMOR3svXHfby-mo)
 
-## Using A Terminal
+## Using a Terminal
 
 [Using A Bluetooth Serial Console on Your Android Device to Send Console Commands to Your DIGITAiL](Using-A-Bluetooth-Serial-Console-on-Your-Android-Device-to-Send-Console-Commands-to-Your-DIGITAiL)
 
