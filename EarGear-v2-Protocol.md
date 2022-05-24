@@ -75,7 +75,7 @@ iOS doesn't like processes running in the background, when the app is minimized.
 
 **CASUAL T\<n\>T\<nn\>**
 
-The Ears will select a random move from the move library, pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
+The Ears will select a random move from the internal move library, pausing for a random number of seconds between each move (min and max specified by the first and second `T` parameter, respectively).
 
 **ENDCASUAL**
 
