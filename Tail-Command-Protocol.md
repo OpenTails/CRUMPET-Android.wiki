@@ -27,7 +27,7 @@ The Blue LED (D4) has five states:
 The Red LED (D5) has four states:
 
 1. **Off** during normal operation.
-2. **Breathing** speed proportional to charge level while charging (faster -> higher charge level).
+2. **Breathing** while charging.
 3. **Constant on** when charging complete.
 4. **Short flash** on, followed by pause to indicate a low (<= 10%) battery condition.
 
