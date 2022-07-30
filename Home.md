@@ -23,3 +23,9 @@ In addition to these commands, MiTail and EarGear can update its firmware, using
 [MiTail Product Manual](https://thetailcompany.com/mitail.pdf)
 
 [Ear Gear Product Manual](https://thetailcompany.com/eargear.pdf)
+
+[Responsible Wagging Guide](https://thetailcompany.com/responsiblewagging.pdf)
+
+### Sewing Patterns
+
+[Paper Patterns for MiTail and EarGear](https://thetailcompany.com/product/paper-patterns-for-mitail-and-eargear/).
