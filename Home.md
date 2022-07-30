@@ -28,4 +28,4 @@ In addition to these commands, MiTail and EarGear can update its firmware, using
 
 ### Sewing Patterns
 
-[Paper Patterns for MiTail and EarGear](https://thetailcompany.com/product/paper-patterns-for-mitail-and-eargear/).
+[Paper Patterns for MiTail and EarGear](https://thetailcompany.com/product/paper-patterns-for-mitail-and-eargear/)
