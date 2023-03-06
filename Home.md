@@ -29,3 +29,12 @@ In addition to these commands, MiTail and EarGear can update its firmware, using
 ### Sewing Patterns
 
 [Paper Patterns for MiTail and EarGear](https://thetailcompany.com/product/paper-patterns-for-mitail-and-eargear/)
+
+### Community Contributions
+
+Community-contributed 3D-printable accessories for your Tail Company products!
+
+[Dark Grue's The Tail Company Collection on Printables](https://www.printables.com/social/8152-dark-grue/collections/474748):
+- [Tail Company MiTail Wall Hook](https://www.printables.com/model/376386-tail-company-mitail-wall-hook)
+- [Tail Company EarGear 2 Headphone Mount](https://www.printables.com/model/376403-tail-company-eargear-2-headphone-mount)
+- [MiTail Tube Holder](https://www.printables.com/model/385072-mitail-tube-holder)
