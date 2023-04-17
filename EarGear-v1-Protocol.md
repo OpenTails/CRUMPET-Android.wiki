@@ -34,15 +34,15 @@ All move commands sent with values outside ranges will be forced within range. C
 
 |   |   |
 | - | - |
-| **BATT** | Returns the integer value of the battery percentage (e.g. "61"). |
+| **BATT** | Returns the integer value of the **BATT**ery percentage (e.g. "61"). |
 | **LTLIM** | **L**eft **T**wist **LIM**it. See Home and Limits, below. |
 | **RTLIM** | **R**ight **T**wist **LIM**it. See Home and Limits, below. |  
 | **LILIM** | **L**eft **T**ilt **LIM**it. See Home and Limits, below. |
 | **RILIM** | **R**ight **T**ilt **LIM**it. See Home and Limits, below. |
 | **PING** | Keepalive heartbeat (from application). Returns "OK". |
-| **SET** | Set current servo position as Home. |
+| **SET** | **SET** current servo position as Home. |
 | **SHUTDOWN** | Switches off the unit (will lose the BLE connection). |
-| **VER** | Returns `VER` plus firmware version. |
+| **VER** | Returns `VER` plus firmware **VER**sion. |
 
 ## Casual Mode
 
