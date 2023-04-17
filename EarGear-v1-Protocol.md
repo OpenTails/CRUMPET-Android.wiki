@@ -21,7 +21,7 @@ All move commands sent with values outside ranges will be forced within range. C
 | **LETILT** | **LE**ft **TILT** |
 | **RITILT** | **RI**ght **TILT** |
 | **BOTILT** | **BO**th **TILT** |
-| **DSSP** | Followed by four values to send to all servos at once (e.g. "`DSSP aaa bbb ccc ddd`" where a = LETWIST, b = RITWIST, c = LETILT, d = RITILT). All four parameters must be sent. |
+| **DSSP** | **D**irectly **S**et **S**ervo **P**osition, followed by four values to send to all servos at once (e.g. "`DSSP aaa bbb ccc ddd`" where a = LETWIST, b = RITWIST, c = LETILT, d = RITILT). All four parameters must be sent. |
 | **CASUAL MODE** | See Casual Mode, below. |
 | **ENDCASUAL** | See Casual Mode, below. |
 | **LISTEN IOS** | See Listen Mode, below. |
