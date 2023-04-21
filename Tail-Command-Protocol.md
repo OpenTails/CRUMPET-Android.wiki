@@ -41,7 +41,9 @@ The Green LED (D8) is not visible with the MiTail case closed, and is not normal
 
 ## Tail Moves
 
-Moves return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
+Move commands return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion. A command will return "`LOWBATT`" and reject the command if the battery is less than 10%. "`ERR`" will be returned if the command can't be parsed or otherwise executed.
+
+A new command that is received before the currently executing command is finished will immediately end the current command and start the new one.
 
 |   |   |
 | - | - |
@@ -64,7 +66,9 @@ Moves return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon comple
 
 ## Glow Tip LED Patterns
 
-LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion.
+LED pattern commands return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon completion. A command will return "`LOWBATT`" and reject the command if the battery is less than 10%. "`ERR`" will be returned if the command can't be parsed or otherwise executed.
+
+A new command that is received before the currently executing command is finished will immediately end the current command and start the new one.
 
 |   |   |
 | - | - |
@@ -86,13 +90,13 @@ LED patterns return "`BEGIN <movename>`" upon start, and "`END <movename>`" upon
 |   |   |
 | - | - |
 | **AUTOMODE** | See below, returns "`OK`" |
+| **HWVER** | Returns **H**ard**W**are **VER**sion [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`", MiTail FW \>= 4.0.5: "`LEGACY MITAIL`" \| "`MITAIL x.x`"] |
 | **PING** | Keepalive heartbeat (from application), returns "`OK`" |
 | **SHUTDOWN** | **SHUT DOWN** the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
 | **USERMOVE** | See below, returns "`OK`" |
 | **USERLEDS** | See below, returns "`OK`" |
 | **VER** | Returns the firmware **VER**sion number [DIGITAIL: "`2.21`"; MiTail FW >= 4.0.0: "`VER 4.0.0`", followed by a second message, either "`GLOWTIP FALSE`" if a Glow Tip is not connected, or "`GLOWTIP TRUE`" if one is] |
 | **VERA** | Returns the firmware **VER**sion number for use by the iOS app [MiTail FW >= 4.0.3: "`VER 4.0.3 [GT0\|GT1]`", ("`GT0`" if a Glow Tip is not connected, or "`GT1`" if one is)] |
-| **VERHW** | Returns **VER**sion of the **H**ard**W**are [MiTail FW \< 4.0.3: "`3.2`", MiTail FW \>= 4.0.3: "`MITAIL`", MiTail FW \>= 4.0.5: "`LEGACY MITAIL`" \| "`MITAIL x.x`"] |
 
 ## Developer Commands (use at own risk)
 
@@ -116,7 +120,7 @@ The two instructions used to send a tail move or a Glow Tip LED pattern definiti
 keyword (`USERMOVE` or `USERLEDS`) followed by a number of parameters. These are letter-number pairs, where the letter
 defines the type of parameter (see table, below).
 
-**USERMOVE U\<n\> [E\<n\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
+**USERMOVE U\<n\> [E\<n\>] P\<n\> N\<nnn\> A\<n\> A\<n\> … A\<n\> B\<n\> B\<n\> … B\<n\> S\<nnn\> S\<nnn\> … S\<nnn\> [H\(0|1\)]**  
 **USERLEDS U\<n\> P\<nn\> N\<nnn\> A\<n\> A\<n\> … A\<n\> S\<nnn\> S\<nnn\> … S\<nnn\>**  
 
 | Prefix | Parameter Type | Range of Values for Moves | Range of Values for Glow Tip LEDs |
@@ -128,6 +132,7 @@ defines the type of parameter (see table, below).
 | **A** | Point for Servo 1 or brightness point for Glow Tip | 0 ... 8<br />0 -> 0 degrees<br />1 -> 22.5 degrees<br />2 -> 45 degrees<br />…<br />8 -> 180 degrees | 0..8<br />0 -> LEDs off<br />…<br />4 -> 50% intensity<br />…<br />8-> LEDs max intensity |
 | **B** | Point for Servo 2 | 0 ... 8 | (same as **A**) | N/A |
 | **S/L** | Time between the current point and the next (in 20 ms increments)<br />**S** will wait in the current position, then move to the next when the time has elapsed<br />**L** will gradually move from the current position to the next, over the time specified | 0 ... 127 (time * 20 ms) | 0 ... 127 (time * 20 ms) |
+| **H** | Move to home position at end of move | 0 = false, 1 = true (default) | N/A |
 
 #### Notes
 * Parameters of type **A**, **B**, **S** and **L** can appear in any order (e.g. `AABBSS`, `ABABSS`, `ABSABS`).
@@ -135,7 +140,7 @@ defines the type of parameter (see table, below).
 the letters themselves act as separators, and it is recommended that no additional characters are used, as the serial buffer
 has a limited capacity and may not be able to store the whole instruction.
 
-[[https://github.com/MasterTailer/CRUMPET/blob/master/wiki/USERMOVE graphical example.jpg|alt=USERMOVE graphical example]]
+[[https://github.com/MasterTailer/MiTail-Firmware/blob/master/wiki/Tail-Command-Protocol/USERMOVE%20graphical%20example.jpg|alt=USERMOVE graphical example]]
 
 ## USERTAIL Examples
 
@@ -213,14 +218,21 @@ The parameter order is not important, except that the three `T` parameters are i
 | Prefix | Parameter Type | Range of Values |
 | ------ | -------------- | --------------- |
 | **G** | Move Group (see table above) | 1 ... 3 |
-| **T1** | Minimum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
-| **T2** | Maximum random pause between moves in 1-second increments | 15 ... 240 (15 s ... 4 min) |
-| **T3** | Total duration in 1-second increments | 15 ... 240 (15 s ... 4 min; 251 ... 254 are reserved, see No-Phone Mode, below) |
-
+| **T1** | Minimum random pause between moves in 1-second increments | 1 ... 240 (1 s ... 4 min) |
+| **T2** | Maximum random pause between moves in 1-second increments | 1 ... 240 (1 s ... 4 min) |
+| **T3** | Total duration in 15-second increments | 1 ... 240 (15 s ... 60 min); 251 ... 254 are reserved, see No-Phone Mode, below) |
 
 **STOPAUTO**
 
 `STOPAUTO` will abort the current Autonomous Mode after completing any ongoing move.
+
+### iOS Casual Mode
+
+Because the CRUMPET application cannot (practically) manage the tail while the application is in the background, the application uses the `AUTOMODE` command to have the tail emulate the Casual Mode behavior on-board the tail:
+
+**AUTOMODE G1 T15 T100 T240**
+
+Note that the `G` and the first two `T` parameters will depend on the selections made in the app.
 
 ### AUTOMODE Example
 
