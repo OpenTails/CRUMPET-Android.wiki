@@ -24,36 +24,44 @@ All move commands sent with values outside ranges will be forced within range. C
 
 |   |   |
 | - | - |
-| **EARHOME** |	Move servos to their **HOME** position |
-| **LETWIST** | **LE**ft **TWIST** |
-| **RITWIST** | **RI**ght **TWIST** |
-| **BOTWIST** | **BO**th **TWIST** |
-| **DSSP** | Followed by four values to send to all servos at once (e.g. "`DSSP aaa bbb ccc ddd`" where a = LETWIST, b = RITWIST, c = LETILT, d = RITILT). All four parameters must be sent. |
-| **CASUAL MODE** | See Casual Mode, below. |
-| **ENDCASUAL** | See Casual Mode, below. |
-| **LISTEN IOS** | See Listen Mode, below. |
-| **LISTEN FULL** | See Listen Mode, below. |
-| **ENDLISTEN** | **END LISTEN** Mode. Returns "`LISTEN OFF`". |
-| **TILTMODE** | Start Tilt Mode, below |
-| **ENDTILTMODE** | End Tilt Mode, below |
-| **SPEED FAST** | See Speed control, below |
-| **SPEED SLOW** | See Speed control, below |
-| **SPEED SAVE** | See Speed control, below |
-| **SPEED LOAD** | See Speed control, below |
+| **EARHOME** |	Move **EAR** servos to their **HOME** position, returns "`EARHOME BEGIN`" followed by "`EARHOME END`" |
+| **LETWIST** | **LE**ft **TWIST**, returns "`LETWIST BEGIN`" |
+| **RITWIST** | **RI**ght **TWIST**, returns "`RITWIST BEGIN`" followed by "`RITWIST END`" |
+| **BOTWIST** | **BO**th **TWIST**, returns "`BOTWIST BEGIN`" followed by "`BOTWIST END`" |
+| **DSSP** | **D**irectly **S**et **S**ervo **P**osition, followed by four values to send to all servos at once (e.g. "`DSSP aaa bbb ccc ddd`" where a = LETWIST, b = RITWIST, c = LETILT, d = RITILT). All four parameters must be sent. |
+| **CASUAL** | See Casual Mode, below; returns "`CASUAL ON`" |
+| **ENDCASUAL** | **END CASUAL** Mode, see Casual Mode, below; returns "`CASUAL OFF`" |
+| **LISTEN IOS** | See Listen Mode, below; returns "`LISTEN ON`" |
+| **LISTEN FULL** | See Listen Mode, below; returns "`LISTEN FULL ON`" |
+| **ENDLISTEN** | **END LISTEN** Mode, see Listen Mode, below; returns "`LISTEN OFF`" |
+| **TILTMODE** | Enable **TILT MODE**, see Tilt Mode, below; returns "`TILTMODE ON`" |
+| **ENDTILTMODE** | **END TILT MODE**, see Tilt Mode, below; returns "`TILTMODE OFF`" |
 
 ## Other Commands
 
 |   |   |
 | - | - |
-| **BATT** | Returns the integer value of the battery percentage (e.g. "61"). |
-| **LTLIM** | **L**eft **T**wist **LIM**it. See Home and Limits, below. |
-| **RTLIM** | **R**ight **T**wist **LIM**it. See Home and Limits, below. |  
-| **PING** | Keepalive heartbeat (from application). Returns "OK". |
-| **SET** | Set current servo position as Home. |
-| **SHUTDOWN** | Switches off the unit (will lose the BLE connection). |
-| **VER** | Returns `VER` plus firmware version. |
-| **VERA** | Returns `VER` plus firmware version in a shorter format, for iOS devices |
-| **OTA** | For flashing the main partition with new code. |
+| **PING** | Keepalive heartbeat (from application), returns "`PONG`" |
+| **SHUTDOWN** | **SHUT DOWN** the unit (will lose the BLE connection), returns "`SHUTDOWN BEGIN`" |
+| **SPEED FAST** | See Speed Control, below; returns "`SPEED FAST`" |
+| **SPEED SLOW** | See Speed Control, below; returns "`SPEED SLOW`" |
+| **SPEED SAVE** | See Speed Control, below; returns "`OK`" |
+| **SPEED LOAD** | See Speed Control, below; returns "`OK`" |
+
+## Developer Commands (use at own risk)
+
+|   |   |
+| - | - |
+| **BATT** | **BATT**ery percentage, returns the integer value of estimated battery capacity remaining (e.g. "`61`") |
+| **FORMATNVS** | **FORMAT NVS** (erase all contents of the default NVS partition) and reboot |
+| **HWVER** | Returns **H**ard**W**are **VER**sion |
+| **MICBAL** | Reserved |
+| **MICSWAP** | Reserved |
+| **OTA** | Starts firmware **O**ver **T**he **A**ir update process; returns "`BEGIN OTA`" and sets TX characteristic to number of bytes recieved, starting at zero. |
+| **SERVOLIM** | Set **SERVO LIM**its and writes it to NVS configuration, see Home and Limits, below; returns "`OK`" |
+| **SETHOME** | **SET** servo **HOME** position at current (calculated) location and writes it to NVS configuration, returns "`OK`" |
+| **VER** | Returns the firmware **VER**sion number |
+
 
 ## No Phone Mode
 
@@ -68,8 +76,8 @@ iOS doesn't like processes running in the background, when the app is minimized.
 ## Internal Moves
 
 "HeadTiltL" : "RITWIST 20, pause 1 second, EarHome"  
-"HeadTiltR" : "LETWIST 20, pause 1 second, EarHome"
-"Sound" : "BOTWIST 30, pause 1 second, EarHome"
+"HeadTiltR" : "LETWIST 20, pause 1 second, EarHome"  
+"Sound" : "BOTWIST 30, pause 1 second, EarHome"  
 
 ## iOS Casual Mode
 
@@ -83,19 +91,11 @@ The Ears will select a random move from the internal move library, pausing for a
 
 ## Home and Limits
 
-**LTLIM**  
-**RTLIM**  
-**LILIM**  
-**RILIM**  
+**SETHOME**
 
-Without parameters, the above will return current low and high limits for corresponding servo. Acceptable limits are from 1 to 180 degrees.
+Saves the current (calculated) servo position in NVE and makes it the default.
 
-**SET** saves the current positions of the servos as HOME position
-
-**LTLIM \<xxx\> \<yyy\>**  
-**RTLIM \<xxx\> \<yyy\>**  
-**LILIM \<xxx\> \<yyy\>**  
-**RILIM \<xxx\> \<yyy\>**  
+**SETLIM <servoLTlow> <servoLThigh> <servoRTlow> <servoRThigh>**  
 
 Where _xxx_ and _yyy_ are low and high limits, respectively. Servos have limits set in firmware (25 to 160). Values outside this range are forced to the nearest maximum or minimum.
 
@@ -111,47 +111,33 @@ Battery notifications are automatically sent every 5 percent. The `BATT` termina
 
 **LISTEN iOS**
 
-In this mode, once a sound is detected, the firmware will autotrigger a move from the internal list.
+In this mode, once a sound is detected, the firmware will automatically trigger a random move from the internal list.
 
 **LISTEN FULL**
 
-In this mode, no moves are triggered. Firmware responds with "LISTENFULL BANG" allowing the app to decide what move to send.
+In this mode, no moves are triggered. Instead, the firmware responds to the apps with "`LISTEN_FULL BANG`", allowing the app to decide what move to send.
 
 **ENDLISTEN**
 
 Stop Listen Mode, returns "`LISTEN OFF`".
 
-## SPEED CONTROL
+## Speed Control
 
-EarGear has a global speed control.
-SPEED SLOW is the default speed for all moves. There is a second faster mode, switched on by sending "SPEED FAST" 
-When sent, all moves change to that to a faster speed. 
-Its a toggle and once changed, all moves after are at the new speed.
-SPEED SAVE writes the value to NVM
-"SPEED SLOW" - response "SLOW ON"
-"SPEED FAST" - response "FAST ON"
-"SPEED SAVE" - response "SPEED SAVED"
+EarGear has a global speed control. "`SPEED SLOW`" is the default speed for all moves. There is a second faster mode, switched on by sending "`SPEED FAST`". Its a toggle and once changed, all moves after are at the new speed until reset.
 
-SPEED LOAD will revert back to what is written in NVM.
-Please note that inbuilt sound reactive moves are always SPEED FAST
+"`SPEED SAVE`" writes the value to NVM, and makes the current speed setting the default at startup.
+
+"`SPEED LOAD`" will set the current speed to what is written in NVM.
+
+Please note that inbuilt sound-reactive moves are always "`SPEED FAST`".
 
 ## Tilt Mode
 
-**TILT MODE**
+"`TILTMODE START`" turns on Tilt Mode, and "`ENDTILTMODE`" disables it.
 
+When the device starts up, it reads a number of accelerometer values over 5 seconds and averages them to be the "stable" position. After that, a tilt of 20 degrees from that position triggers a tilt / movement, which is one of the following moves:
 
-TILTMODE START
-returns TILTMODE ON
-
-ENDTILTMODE
-returns TILTMODE OFF
-
-ears detect a tilt in one of the directions and send
-
-TILT LEFT
-TILT RIGHT
-TILT FORWARD
-TILT BACKWARD
-
-When the device starts up, it reads a number of accelerometer values over 5 seconds and averages them to be the "stable" tilt. After that, a tilt of 20 degrees either way causes a tilt / movement.
-
+**TILT LEFT**  
+**TILT RIGHT**  
+**TILT FORWARD**  
+**TILT BACKWARD**
