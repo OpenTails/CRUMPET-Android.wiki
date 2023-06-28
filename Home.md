@@ -8,6 +8,10 @@
 
 [v2 Ear Command Protocol](EarGear-v2-Protocol)
 
+[MiTail Mini Command Protocol](MiTail-Mini-Protocol)
+
+[FlutterWings Command Protocol](FlutterWings-Protocol)
+
 In addition to these commands, MiTail and EarGear can update its firmware, using the OTA command. For details, come and talk to us on [Telegram](https://t.me/+SYMOR3svXHfby-mo)
 
 ## Using a Terminal
