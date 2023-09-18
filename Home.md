@@ -36,5 +36,6 @@ Community-contributed 3D-printable accessories for your Tail Company products!
 
 [Dark Grue's The Tail Company Collection on Printables](https://www.printables.com/social/8152-dark-grue/collections/474748):
 - [Tail Company MiTail Wall Hook](https://www.printables.com/model/376386-tail-company-mitail-wall-hook)
+- [Tail Company EarGear 2 Hat Mount](https://www.printables.com/model/585696-tail-company-eargear-2-hat-mount)
 - [Tail Company EarGear 2 Headphone Mount](https://www.printables.com/model/376403-tail-company-eargear-2-headphone-mount)
 - [MiTail Tube Holder](https://www.printables.com/model/385072-mitail-tube-holder)
