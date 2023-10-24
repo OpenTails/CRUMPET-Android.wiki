@@ -4,13 +4,23 @@ The main difference between EarGear v1 and v2  is that v2 has no tilt servos, re
 
 ## Power button
 
-
-A press of 2-3 seconds starts up and shuts down EarGear
+A press of 2-3 seconds starts up and shuts down EarGear. Connecting a charger to the EarGear inhibits the `ENABLE` line of the 3.3 V regulator, which means the EarGear cannot be turned on while charging.
 
 ## Device Advertisement
 
 Device name is "`EG2`".
-There is a battery characteristic too.
+
+The TailCoNTROL BLE Device Service is `927dee04-ddd4-4582-8e42-69dc9fbfae66`:
+* the RX Characteristic is `05e026d8-b395-4416-9f8a-c00d6c3781b9`, and
+* the TX Characteristic is `0b646a19-371e-4327-b169-9632d56c0e84`.
+
+There is also a Battery Service at UUID 0x180F that provides:
+* Battery Percentage (0-100%), and
+* Battery Voltage (in Volts).
+
+### nRF Connect for Mobile
+
+[nrf Connect for Mobile](https://www.nordicsemi.com/Products/Development-tools/nrf-connect-for-mobile) is a highly recommended tool for assisting with development and troubleshooting connectivity when developing your own controller or app software.
 
 ## Ear Moves
 
@@ -140,4 +150,4 @@ When the device starts up, it reads a number of accelerometer values over 5 seco
 **TILT LEFT**  
 **TILT RIGHT**  
 **TILT FORWARD**  
-**TILT BACKWARD**
+**TILT BACKWARD**  
