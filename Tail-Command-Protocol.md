@@ -2,15 +2,35 @@ Command list for the Tail Company DIGITAiL and MiTail.
 
 All commands are case-sensitive. Trailing whitespace (e.g. `NULL`, `CR`, etc.) are ignored.
 
-## Device Advertisement
+**Note:** You **cannot** use DIGITAiL when it is connected to the power supply. The MiTail and TailCoNTROL devices **can** be used while charging (must be using a PD charger or powerbank).
 
-Device name is "`(!)Tail1`" for DIGITAiL, or "`mitail`" for MiTail.
+## Bluetooth Low Energy (BLE)
 
-The Mitail BLE Device Service is `3af2108b-d066-42da-a7d4-55648fa0a9b6`, RX Characteristic is `5bfd6484-ddee-4723-bfe6-b653372bbfd6`, and the TX Characteristic is `c6612b64-0087-4974-939e-68968ef294b0`.
+The hardware platform uses the "Just Works" Bluetooth Low Energy (BLE) pairing method to connect.
 
-Note: You **cannot** use DIGITAiL when it is connected to the power supply. The MiTail **can** be used while charging (must be using a PD charger or powerbank).
+### Device Advertisement
 
-## MiTail Device Indicators
+Device name is one of the following:
+
+* "`(!)Tail1`" for DIGITAiL,
+* "`mitail`" for MiTail,
+* "`minitail`" for MiTail Mini, and
+* "`flutter`" for MiWings Flutter.
+
+The TailCoNTROL BLE Device Service is `3af2108b-d066-42da-a7d4-55648fa0a9b6`:
+* the RX Characteristic is `5bfd6484-ddee-4723-bfe6-b653372bbfd6`, and
+* the TX Characteristic is `c6612b64-0087-4974-939e-68968ef294b0`.
+
+There is also a Battery Service at UUID 0x180F that provides:
+* Battery Percentage (0-100%),
+* Battery Voltage (in Volts), and
+* Charging State (`CHARGE OFF` | `CHARGE ON` | `CHARGE COMPLETE`).
+
+### nRF Connect for Mobile
+
+[nrf Connect for Mobile](https://www.nordicsemi.com/Products/Development-tools/nrf-connect-for-mobile) is a highly recommended tool for assisting with development and troubleshooting connectivity when developing your own controller or app software.
+
+## TailCoNTROL Device Indicators
 
 ### Blue LED
 
