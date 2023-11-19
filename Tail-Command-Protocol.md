@@ -162,20 +162,38 @@ has a limited capacity and may not be able to store the whole instruction.
 
 [[https://github.com/MasterTailer/MiTail-Firmware/blob/master/wiki/Tail-Command-Protocol/USERMOVE%20graphical%20example.jpg|alt=USERMOVE graphical example]]
 
-## USERTAIL Examples
+## USERMOVE Examples
 
 ### Example 1 – Slow Wag 1 (same as the `TAILS1` command)
 
-Both servos move from 22.5° to 157.5° (position 1 to 7) and back, for 3 times; each cycle is (68 + 68) * 20 ms = 2.72 s long.
+Both servos move from 41° to 143° (position 1 to 7) and back, for 3 times; each cycle is (75 + 75) * 20 ms = 3 s long.
 
-**USERMOVE U1 P2 N3 A1A7 B1B7 L68L68**
+**USERMOVE U1 E0 P2 N3 A1A7 B1B7 S75S75 H1**
 
 > **U1** Store into user preset 1  
+> **E0** No easing  
 > **P2** The move consists of 2 points  
 > **N3** Repeat the sequence 3 times  
-> **A1A7** Servo 1 moves from 1 to 7 (157.5° to 22.5°)  
+> **A1A7** Servo 1 moves from 1 to 7 (41° to 143°)  
 > **B1B7** Servo 2 moves exactly as Servo 1  
-> **S68S68** Position 2 is reached in 68 * 20 ms = 1.36s; return to Position 1 in the same time  
+> **S75S75** Position 2 is reached in 75 * 20 ms = 1.5 s; return to Position 1 in the same time  
+> **H0** Home at end of move
+
+Other built-in moves would be defined similarly:
+
+| Move Name | Equivalent USERMOVE |
+| - | - |
+| **TAILS1** | **USERMOVE U**_n_ **E0 P2 N3 A1A7 B1B7 S75S75 H1** |
+| **TAILS2** | **USERMOVE U**_n_ **E0 P2 N5 A2A6 B2B6 S25S25 H1** |
+| **TAILS3** | **USERMOVE U**_n_ **E0 P2 N5 A2A6 B2B6 S33S33 H1** |
+| **TAILFA** | **USERMOVE U**_n_ **E130 P2 N10 A8A0 B8B0 S34S34 H1** |
+| **TAILSH** | **USERMOVE U**_n_ **E130 P2 N20 A2A6 B2B6 S15S15 H1** |
+| **TAILHA** | **USERMOVE U**_n_ **E130 P4 N10 A4A8A8A8 B0B0B2B0 S14S14S14S14 H1** |
+| **TAILER** | **USERMOVE U**_n_ **E130 P2 N1 A1A1 B7B7 S60S100 H1** |
+| **TAILEP** | **USERMOVE U**_n_ **E130 P2 N10 A8A0 B8B0 S24S24 H1** |
+| **TAILT1** | **USERMOVE U**_n_ **E130 P5 N15 A7A8A8A8A8 B0B0B1B0B0 S3S3S3S3S3 H1** |
+| **TAILT2** | **USERMOVE U**_n_ **E130 P2 N15 A3A8 B1B0 S15S15 H1** |
+| **TAILET** | **USERMOVE U**_n_ **E0 P4 N20 A3A3A7A7 B5B5B2B2 S13S1S13S1 H1** |
 
 ### Example 2 – Test Servos
 
